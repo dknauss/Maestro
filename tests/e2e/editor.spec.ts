@@ -269,6 +269,15 @@ test.describe( 'Admin Menu Maestro — editor', () => {
 		await expect( page.locator( '#menu-posts' ) ).not.toHaveClass( /menu-icon-/ );
 		await expect( page.locator( '#menu-posts' ) ).toHaveClass( /\bmaestro-mask-icon\b/ );
 
+		// A 16-unit Bootstrap icon paints at 16px, one unit per pixel like
+		// core's 24px SVGs, not a size too big beside them; still centred in
+		// the 34px row.
+		const boxOf = () => img.evaluate( el => {
+			const before = getComputedStyle( el, '::before' );
+			return [ before.width, before.height, before.paddingTop, before.paddingBottom ].join( ' ' );
+		} );
+		await expect.poll( boxOf ).toBe( '16px 16px 9px 9px' );
+
 		// Persistence: core re-renders the data-URI icon after reload, and
 		// Replay marks the row so the mask, not the grey background, shows.
 		await page.goto( '/wp-admin/index.php?maestro_edit=1' );
@@ -276,6 +285,7 @@ test.describe( 'Admin Menu Maestro — editor', () => {
 		await expect( img ).toHaveAttribute( 'style', /data:image\/svg\+xml;base64,/ );
 		await expect( page.locator( '#menu-posts' ) ).toHaveClass( /\bmaestro-mask-icon\b/ );
 		await expect.poll( maskOf ).toMatch( /^url\("?data:image\/svg\+xml;base64,/ );
+		await expect.poll( boxOf ).toBe( '16px 16px 9px 9px' );
 		expect( await img.evaluate( el => getComputedStyle( el ).backgroundImage ) ).toBe( 'none' );
 		await expect( page.locator( '#menu-posts' ) ).not.toHaveClass( /menu-icon-/ );
 
@@ -338,6 +348,15 @@ test.describe( 'Admin Menu Maestro — editor', () => {
 				return before.maskImage || before.webkitMaskImage;
 			} ) )
 			.toMatch( /^url\("?data:image\/svg\+xml;base64,/ );
+
+		// A 24-unit registry icon paints at 24px, the size WordPress 7.2 draws
+		// its own admin SVGs at, centred in the 34px row.
+		await expect
+			.poll( () => img.evaluate( el => {
+				const before = getComputedStyle( el, '::before' );
+				return [ before.width, before.height, before.paddingTop, before.paddingBottom ].join( ' ' );
+			} ) )
+			.toBe( '24px 24px 5px 5px' );
 
 		// The server matched the stored icon to the registry: the picker reopens
 		// on the WordPress tab with it marked current.
@@ -651,7 +670,9 @@ test.describe( 'Phase 7 — ICON-01 solid grid scanability and side-by-side scre
 			return {
 				w: Math.round( r.width ),
 				h: Math.round( r.height ),
-				colour: glyph.classList.contains( 'dashicons' ) ? style.color : style.backgroundColor,
+				// A font glyph and 7.2's inline SVG (fill: currentColor) take the
+				// text colour; a mask paints its background colour.
+				colour: glyph.classList.contains( 'maestro-icon-mask' ) ? style.backgroundColor : style.color,
 			};
 		} );
 		const bootstrapCell = await cellBox( 'maestro-panel-bootstrap' );

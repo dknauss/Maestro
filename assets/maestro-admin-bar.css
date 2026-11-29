@@ -32,6 +32,12 @@
  * becomes a mask over the glyph slot core already colours for dashicons, so it
  * follows every state and scheme without per-scheme rules.
  *
+ * --maestro-icon-size scales the SVG by its grid (Config::mask_icon_size()):
+ * one viewBox unit per pixel from 16 to 24 units, the scale WordPress 7.2
+ * draws its own 24px admin SVGs at, so a registry icon matches core and a
+ * 16-unit Bootstrap icon is not a size too big beside them. Other SVGs keep
+ * 20px.
+ *
  * The !important beats core's inline background-image, and with it hidden,
  * svg-painter.js finds no SVG background and leaves the row alone. A browser
  * without CSS masks skips the block and keeps core's grey background.
@@ -44,11 +50,13 @@
 		content: "";
 		display: inline-block;
 		box-sizing: content-box;
-		width: 20px;
-		height: 20px;
+		width: var( --maestro-icon-size, 20px );
+		height: var( --maestro-icon-size, 20px );
+		/* Core's 7px pads a 20px glyph to the 34px row; keep any size centred. */
+		padding: calc( ( 34px - var( --maestro-icon-size, 20px ) ) / 2 ) 0;
 		vertical-align: top;
 		background-color: currentColor;
-		-webkit-mask: var( --maestro-icon ) no-repeat center / 20px 20px;
-		mask: var( --maestro-icon ) no-repeat center / 20px 20px;
+		-webkit-mask: var( --maestro-icon ) no-repeat center / var( --maestro-icon-size, 20px ) var( --maestro-icon-size, 20px );
+		mask: var( --maestro-icon ) no-repeat center / var( --maestro-icon-size, 20px ) var( --maestro-icon-size, 20px );
 	}
 }

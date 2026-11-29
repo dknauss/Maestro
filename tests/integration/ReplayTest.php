@@ -123,7 +123,51 @@ class ReplayTest extends WP_UnitTestCase {
 		$this->assertSame( $data_uri, $menu[5][6] );
 		$this->assertMatchesRegularExpression( '/\bmaestro-mask-icon maestro-icon-[0-9a-f]{10}\b/', $menu[5][4] );
 		preg_match( '/maestro-icon-[0-9a-f]{10}/', $menu[5][4], $class );
-		$this->assertSame( '#adminmenu .' . $class[0] . '{--maestro-icon:url("' . $data_uri . '")}', $replay->mask_icon_css() );
+		$this->assertSame( '#adminmenu .' . $class[0] . '{--maestro-icon:url("' . $data_uri . '");--maestro-icon-size:20px}', $replay->mask_icon_css() );
+	}
+
+	public function test_masked_icon_size_follows_its_grid() {
+		global $menu;
+		$menu[5][4] = 'menu-top menu-icon-post';
+
+		// A 24-unit registry icon is painted at 24px, as WordPress 7.2 draws
+		// its own admin icons; a 16-unit Bootstrap icon at 16px.
+		$registry  = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M4 4h16v16H4z"/></svg>' );
+		$bootstrap = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" fill="#a7aaad" viewBox="0 0 16 16"><path d="M0 0h16v16H0z"/></svg>' );
+		( new Config() )->save(
+			array(
+				'items' => array(
+					'edit.php'   => array( 'icon' => $registry ),
+					'upload.php' => array( 'icon' => $bootstrap ),
+				),
+			)
+		);
+
+		$replay = new Replay( new Config() );
+		$replay->replay();
+
+		$css = $replay->mask_icon_css();
+		$this->assertStringContainsString( '{--maestro-icon:url("' . $registry . '");--maestro-icon-size:24px}', $css );
+		$this->assertStringContainsString( '{--maestro-icon:url("' . $bootstrap . '");--maestro-icon-size:16px}', $css );
+	}
+
+	public function test_a_pre_stroke_bootstrap_outline_icon_is_upgraded_on_read() {
+		global $menu;
+		$menu[5][4] = 'menu-top menu-icon-post';
+
+		// Wrench is an outline icon; 1.11.1 stored it without the stroke.
+		$file    = json_decode( (string) file_get_contents( MAESTRO_DIR . 'assets/icons-bootstrap.json' ), true );
+		$current = array_column( $file['icons'], 'src', 'label' )['Wrench'];
+		$svg     = base64_decode( substr( $current, strlen( 'data:image/svg+xml;base64,' ) ) );
+		$legacy  = 'data:image/svg+xml;base64,' . base64_encode( str_replace( Config::BOOTSTRAP_OUTLINE_STROKE . ' ', '', $svg ) );
+		$this->assertNotSame( $current, $legacy );
+		update_option( MAESTRO_OPTION, array( 'items' => array( 'edit.php' => array( 'icon' => $legacy ) ) ) );
+
+		$replay = new Replay( new Config() );
+		$replay->replay();
+
+		$this->assertSame( $current, $menu[5][6] );
+		$this->assertStringContainsString( '--maestro-icon:url("' . $current . '")', $replay->mask_icon_css() );
 	}
 
 	public function test_dashicon_and_raster_icons_are_not_masked() {

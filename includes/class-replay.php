@@ -775,7 +775,7 @@ class Replay {
 	public function mask_icon_css() {
 		$css = '';
 		foreach ( $this->mask_icons as $class => $uri ) {
-			$css .= '#adminmenu .' . $class . '{--maestro-icon:url("' . $uri . '")}';
+			$css .= '#adminmenu .' . $class . '{--maestro-icon:url("' . $uri . '");--maestro-icon-size:' . Config::mask_icon_size( $uri ) . 'px}';
 		}
 		return $css;
 	}

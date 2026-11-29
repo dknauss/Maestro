@@ -278,6 +278,8 @@ class Assets {
 					'roles'     => Preview::previewable_roles(),
 				),
 				'iconSets'           => $this->icon_sets(),
+				// #287: WordPress 7.2+ draws these Dashicons as inline SVG.
+				'adminSvgIcons'      => self::admin_svg_icons(),
 				'config'             => $this->editor_config(),
 				'menu'               => $this->with_icon_sets( $this->replay->get_menu_model() ),
 				// Separator slugs in rendered order; the editor pairs them with
@@ -659,6 +661,47 @@ class Assets {
 			return 'bootstrap';
 		}
 		return $this->registry_icons->has( $icon ) ? 'registry' : '';
+	}
+
+	/**
+	 * The inline SVG WordPress 7.2+ draws for each Dashicon it has replaced,
+	 * or empty lists before 7.2 (#287).
+	 *
+	 * Core's menu-header.php maps a `dashicons-*` value to its `core-admin`
+	 * replacement with WP_Icons_Registry::get_admin_icon_name_for_dashicon()
+	 * and prints wp_get_icon()'s SVG. The editor's live preview and the
+	 * picker's Dashicons tab can only draw the font glyph, so the edit
+	 * payload carries the same SVG for every Dashicon in the picker that has
+	 * one (140 on 7.2, drawn by 115 icons). `names` maps a Dashicon class to
+	 * its icon name and `svgs` holds each SVG once. The registry sanitises
+	 * every SVG to <svg>, <path> and <polygon>.
+	 *
+	 * @return array{names: array<string, string>, svgs: array<string, string>}
+	 */
+	public static function admin_svg_icons() {
+		$out = array(
+			'names' => array(),
+			'svgs'  => array(),
+		);
+		if ( ! function_exists( 'wp_get_icon' ) || ! class_exists( 'WP_Icons_Registry' ) || ! method_exists( 'WP_Icons_Registry', 'get_admin_icon_name_for_dashicon' ) ) {
+			return $out;
+		}
+		$registry = \WP_Icons_Registry::get_instance();
+		foreach ( require MAESTRO_DIR . 'includes/icons-dashicons.php' as $cls ) {
+			$name = $registry->get_admin_icon_name_for_dashicon( $cls );
+			if ( ! is_string( $name ) || '' === $name ) {
+				continue;
+			}
+			if ( ! isset( $out['svgs'][ $name ] ) ) {
+				$svg = wp_get_icon( $name );
+				if ( ! is_string( $svg ) || '' === $svg ) {
+					continue;
+				}
+				$out['svgs'][ $name ] = $svg;
+			}
+			$out['names'][ $cls ] = $name;
+		}
+		return $out;
 	}
 
 	/**

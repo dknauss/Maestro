@@ -431,23 +431,43 @@ body.maestro-editing #adminmenu li.menu-top .wp-submenu {
 	justify-content: center;
 	box-sizing: border-box;
 }
-.maestro-icon-cell .dashicons,
-.maestro-icon-mask {
+.maestro-icon-cell .dashicons {
 	display: block;
 	width: 20px;
 	height: 20px;
 }
-/* A Bootstrap icon's SVG as a mask in the cell's text colour, so it matches
- * the Dashicons beside it; without mask support, its own baked grey shows. */
+/* A Bootstrap or WordPress icon's SVG as a mask in the cell's text colour, so
+ * it matches the Dashicons beside it; without mask support, its own baked grey
+ * shows. --maestro-icon-size is the size the menu paints it at
+ * (maskIconSize()), so the cell previews the menu; a 24px icon spills evenly
+ * into the cell's padding. */
 .maestro-icon-mask {
-	background: var( --maestro-icon ) no-repeat center / 20px 20px;
+	display: block;
+	flex: none;
+	width: var( --maestro-icon-size, 20px );
+	height: var( --maestro-icon-size, 20px );
+	background: var( --maestro-icon ) no-repeat center / var( --maestro-icon-size, 20px ) var( --maestro-icon-size, 20px );
 }
 @supports ( ( -webkit-mask-image: none ) or ( mask-image: none ) ) {
 	.maestro-icon-mask {
 		background: currentColor;
-		-webkit-mask: var( --maestro-icon ) no-repeat center / 20px 20px;
-		mask: var( --maestro-icon ) no-repeat center / 20px 20px;
+		-webkit-mask: var( --maestro-icon ) no-repeat center / var( --maestro-icon-size, 20px ) var( --maestro-icon-size, 20px );
+		mask: var( --maestro-icon ) no-repeat center / var( --maestro-icon-size, 20px ) var( --maestro-icon-size, 20px );
 	}
+}
+/* WordPress 7.2+: a Dashicon core draws as an inline SVG shows that SVG, at
+ * core's 24px, so the cell matches the menu (#287). */
+.maestro-icon-svg {
+	display: block;
+	flex: none;
+	width: 24px;
+	height: 24px;
+}
+.maestro-icon-svg svg {
+	display: block;
+	width: 24px;
+	height: 24px;
+	fill: currentColor;
 }
 .maestro-icon-status {
 	grid-column: 1 / -1;
