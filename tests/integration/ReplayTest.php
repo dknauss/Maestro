@@ -151,6 +151,25 @@ class ReplayTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( '{--maestro-icon:url("' . $bootstrap . '");--maestro-icon-size:16px}', $css );
 	}
 
+	public function test_a_pre_stroke_bootstrap_outline_icon_is_upgraded_on_read() {
+		global $menu;
+		$menu[5][4] = 'menu-top menu-icon-post';
+
+		// Wrench is an outline icon; 1.11.1 stored it without the stroke.
+		$file    = json_decode( (string) file_get_contents( MAESTRO_DIR . 'assets/icons-bootstrap.json' ), true );
+		$current = array_column( $file['icons'], 'src', 'label' )['Wrench'];
+		$svg     = base64_decode( substr( $current, strlen( 'data:image/svg+xml;base64,' ) ) );
+		$legacy  = 'data:image/svg+xml;base64,' . base64_encode( str_replace( Config::BOOTSTRAP_OUTLINE_STROKE . ' ', '', $svg ) );
+		$this->assertNotSame( $current, $legacy );
+		update_option( MAESTRO_OPTION, array( 'items' => array( 'edit.php' => array( 'icon' => $legacy ) ) ) );
+
+		$replay = new Replay( new Config() );
+		$replay->replay();
+
+		$this->assertSame( $current, $menu[5][6] );
+		$this->assertStringContainsString( '--maestro-icon:url("' . $current . '")', $replay->mask_icon_css() );
+	}
+
 	public function test_dashicon_and_raster_icons_are_not_masked() {
 		global $menu;
 		$menu[10][4] = 'menu-top';
