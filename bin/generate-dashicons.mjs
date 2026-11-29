@@ -26,8 +26,8 @@ if ( ! src ) {
 const css     = readFileSync( src, 'utf8' );
 const seen    = new Set();
 const classes = [];
-for ( const [ , selectors, glyph ] of css.matchAll( /((?:\.dashicons-[a-z0-9-]+:before,?\s*)+)\{\s*content:\s*"([^"]+)"/g ) ) {
-	for ( const [ , name ] of selectors.matchAll( /\.(dashicons-[a-z0-9-]+):before/g ) ) {
+for ( const [ , selectors, glyph ] of css.matchAll( /((?:\.dashicons-[a-z0-9-]+::?before,?\s*)+)\{\s*content:\s*"([^"]+)"/g ) ) {
+	for ( const [ , name ] of selectors.matchAll( /\.(dashicons-[a-z0-9-]+)::?before/g ) ) {
 		if ( ! seen.has( glyph ) ) {
 			seen.add( glyph );
 			classes.push( name );
