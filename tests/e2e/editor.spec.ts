@@ -670,7 +670,9 @@ test.describe( 'Phase 7 — ICON-01 solid grid scanability and side-by-side scre
 			return {
 				w: Math.round( r.width ),
 				h: Math.round( r.height ),
-				colour: glyph.classList.contains( 'dashicons' ) ? style.color : style.backgroundColor,
+				// A font glyph and 7.2's inline SVG (fill: currentColor) take the
+				// text colour; a mask paints its background colour.
+				colour: glyph.classList.contains( 'maestro-icon-mask' ) ? style.backgroundColor : style.color,
 			};
 		} );
 		const bootstrapCell = await cellBox( 'maestro-panel-bootstrap' );
