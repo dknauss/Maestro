@@ -91,4 +91,32 @@ class IconValidationTest extends TestCase {
 			'markup'             => array( '<script>alert(1)</script>', '' ),
 		);
 	}
+	/* ---- mask_icon_size() : one viewBox unit per pixel, 16-24 ------------- */
+
+	/**
+	 * @dataProvider mask_sizes
+	 */
+	public function test_mask_icon_size_follows_the_viewbox( $svg, $expected ) {
+		$this->assertSame( $expected, Config::mask_icon_size( 'data:image/svg+xml;base64,' . base64_encode( $svg ) ) );
+	}
+
+	public function mask_sizes() {
+		return array(
+			'core 24-unit grid'      => array( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M0 0"/></svg>', 24 ),
+			'bootstrap 16-unit grid' => array( '<svg xmlns="http://www.w3.org/2000/svg" fill="#a7aaad" viewBox="0 0 16 16"><path d="M0 0"/></svg>', 16 ),
+			'dashicons 20-unit grid' => array( '<svg viewBox="0 0 20 20"></svg>', 20 ),
+			'padded grid, commas'    => array( '<svg viewBox="-4,-4,24,24"></svg>', 24 ),
+			'font awesome 512 grid'  => array( '<svg viewBox="0 0 512 512"></svg>', 20 ),
+			'non-square grid'        => array( '<svg viewBox="0 0 24 16"></svg>', 20 ),
+			'no viewBox'             => array( '<svg width="24" height="24"></svg>', 20 ),
+			'too small'              => array( '<svg viewBox="0 0 12 12"></svg>', 20 ),
+		);
+	}
+
+	public function test_mask_icon_size_defaults_for_other_forms() {
+		$this->assertSame( 20, Config::mask_icon_size( 'dashicons-admin-post' ) );
+		$this->assertSame( 20, Config::mask_icon_size( 'data:image/png;base64,iVBORw0KGgo=' ) );
+		$this->assertSame( 20, Config::mask_icon_size( 'data:image/svg+xml;base64,!!!' ) );
+		$this->assertSame( 20, Config::mask_icon_size( '' ) );
+	}
 }

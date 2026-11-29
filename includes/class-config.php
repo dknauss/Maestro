@@ -171,6 +171,14 @@ class Config {
 	const MAX_DATA_URI_BYTES = 131072;
 
 	/**
+	 * Pixel size of a masked SVG icon whose grid mask_icon_size() can't scale:
+	 * core's own size for a data-URI menu icon.
+	 *
+	 * @var int
+	 */
+	const DEFAULT_MASK_ICON_SIZE = 20;
+
+	/**
 	 * Maximum byte length of a 'url'-form icon (http(s)/protocol-relative/
 	 * root-relative image URL). 2 KB is above the practical browser URL limit,
 	 * so it never rejects a real image URL while bounding a hostile multi-KB
@@ -1376,6 +1384,39 @@ class Config {
 			return 'url';
 		}
 		return '';
+	}
+
+	/**
+	 * The pixel box a masked SVG icon is painted in (#172), from its viewBox.
+	 *
+	 * WordPress 7.2 draws its own admin menu icons as 24px SVGs on a 24-unit
+	 * grid, so one viewBox unit is one pixel. A square grid from 16 to 24
+	 * units gets the same scale: a registry icon (24 units) matches core's
+	 * own rendering exactly, and a Bootstrap icon (16 units, art edge to
+	 * edge) lands at 16px, the footprint of core's art and of a Dashicon,
+	 * instead of looking a size too big. Anything else, including a
+	 * non-square or larger grid, keeps 20px, core's size for a data-URI icon.
+	 *
+	 * Mirrored by maskIconSize() in assets/maestro-logic.js.
+	 *
+	 * @param string $icon Icon value.
+	 * @return int Pixels.
+	 */
+	public static function mask_icon_size( $icon ) {
+		$icon = (string) $icon;
+		if ( ! preg_match( '#^data:image/svg\+xml;base64,([A-Za-z0-9+/]+=*)$#', $icon, $m ) ) {
+			return self::DEFAULT_MASK_ICON_SIZE;
+		}
+		$svg = base64_decode( $m[1], true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Reading the viewBox of a stored data-URI icon.
+		if ( false === $svg || ! preg_match( '#<svg\b[^>]*?\sviewBox\s*=\s*["\']\s*(-?[\d.]+)[\s,]+(-?[\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*["\']#i', $svg, $vb ) ) {
+			return self::DEFAULT_MASK_ICON_SIZE;
+		}
+		$w = (float) $vb[3];
+		$h = (float) $vb[4];
+		if ( abs( $w - $h ) > 0.001 || $w < 16 || $w > 24 ) {
+			return self::DEFAULT_MASK_ICON_SIZE;
+		}
+		return (int) round( $w );
 	}
 
 	/**

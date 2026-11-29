@@ -786,6 +786,40 @@ function applySelectAll( set, targets, on, max ) {
 
 /* ---------- dual-export guard ----------------------------------------- */
 
+/**
+ * The pixel box a masked SVG icon is painted in (#172), from its viewBox.
+ *
+ * Mirrors Config::mask_icon_size(): one viewBox unit per pixel for a square
+ * 16-24 unit grid, the scale WordPress 7.2 draws its own 24px admin icons at,
+ * so a registry icon matches core and a 16-unit Bootstrap icon lands at 16px.
+ * Anything else keeps 20px, core's size for a data-URI icon.
+ *
+ * @param {string} icon Icon value.
+ * @return {number} Pixels.
+ */
+function maskIconSize( icon ) {
+	var m = /^data:image\/svg\+xml;base64,([A-Za-z0-9+\/]+=*)$/.exec( String( icon || '' ) );
+	if ( ! m || typeof atob !== 'function' ) {
+		return 20;
+	}
+	var svg;
+	try {
+		svg = atob( m[ 1 ] );
+	} catch ( e ) {
+		return 20;
+	}
+	var vb = /<svg\b[^>]*?\sviewBox\s*=\s*["']\s*(-?[\d.]+)[\s,]+(-?[\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*["']/i.exec( svg );
+	if ( ! vb ) {
+		return 20;
+	}
+	var w = parseFloat( vb[ 3 ] );
+	var h = parseFloat( vb[ 4 ] );
+	if ( Math.abs( w - h ) > 0.001 || w < 16 || w > 24 ) {
+		return 20;
+	}
+	return Math.round( w );
+}
+
 var api = {
 	reorderMove:               reorderMove,
 	diffItem:                  diffItem,
@@ -818,6 +852,7 @@ var api = {
 	selectAllRoleTargets:      selectAllRoleTargets,
 	selectAllState:            selectAllState,
 	applySelectAll:            applySelectAll,
+	maskIconSize:              maskIconSize,
 };
 
 if ( typeof module !== 'undefined' && module.exports ) {

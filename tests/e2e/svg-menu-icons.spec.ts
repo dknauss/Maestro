@@ -7,7 +7,8 @@ import { test, expect } from './fixtures';
  *
  * The live icon preview must not leave that <svg> behind when the icon
  * changes, and Reset must bring core's own markup back, not the old font
- * glyph. On WordPress before 7.2 there is no inline <svg> to test, so these
+ * glyph. A Dashicon core draws as SVG previews as that SVG, in the menu and
+ * in the picker (#287). On WordPress before 7.2 there is no inline <svg> to test, so these
  * specs skip; CI runs them in the "WordPress next" job.
  *
  * Dev note: https://make.wordpress.org/core/2026/11/05/svg-icons-in-the-admin-bar-and-menu-in-wordpress-7-2/
@@ -60,6 +61,53 @@ test.describe( 'Inline SVG menu icons (WordPress 7.2+)', () => {
 		await page.locator( '.maestro-toolbar .maestro-panel .maestro-reset-item' ).click();
 		await reset;
 
+		await expect( img ).toHaveClass( /\bsvg-icon\b/ );
+		await expect( img ).not.toHaveClass( /dashicons-book/ );
+		await expect( img.locator( 'svg' ) ).toHaveCount( 1 );
+		expect( await img.innerHTML() ).toBe( original );
+	} );
+
+	test( 'a picked Dashicon that core draws as SVG previews as that SVG (#287)', async ( { page } ) => {
+		const picker = await openPicker( page );
+		// The picker cell shows core's SVG too, not the font glyph.
+		const cell = picker.locator( '.maestro-icon-cell[data-maestro-icon="dashicons-admin-generic"]' );
+		await expect( cell.locator( '.maestro-icon-svg svg' ) ).toHaveCount( 1 );
+		await expect( picker.locator( '.maestro-icon-cell[data-maestro-icon="dashicons-book"] .dashicons' ) ).toHaveCount( 1 );
+
+		const saved = page.waitForResponse( r => POST_SAVE( r.url() ) && r.request().method() === 'POST' && r.ok() );
+		await cell.click();
+		await saved;
+
+		const img = page.locator( '#menu-posts .wp-menu-image' );
+		await expect( img ).toHaveClass( /\bsvg-icon\b/ );
+		await expect( img ).not.toHaveClass( /dashicons-admin-generic/ );
+		await expect( img.locator( 'svg' ) ).toHaveCount( 1 );
+		const preview = await img.innerHTML();
+
+		// A reload draws exactly what the preview showed.
+		await page.goto( '/wp-admin/index.php?maestro_edit=1' );
+		await expect( img ).toHaveClass( /\bsvg-icon\b/ );
+		expect( await img.innerHTML() ).toBe( preview );
+	} );
+
+	test( 'Reset after a saved override brings core\'s SVG back (#287)', async ( { page } ) => {
+		const img = page.locator( '#menu-posts .wp-menu-image' );
+		const original = await img.innerHTML();
+
+		// Save an override, then reload, so the row renders with it.
+		const picker = await openPicker( page );
+		const saved = page.waitForResponse( r => POST_SAVE( r.url() ) && r.request().method() === 'POST' && r.ok() );
+		await picker.locator( '.maestro-icon-cell[data-maestro-icon="dashicons-book"]' ).click();
+		await saved;
+		await page.goto( '/wp-admin/index.php?maestro_edit=1' );
+		await expect( img ).toHaveClass( /dashicons-book/ );
+
+		await page.locator( '#menu-posts > a.menu-top' ).click();
+		const reset = page.waitForResponse( r => POST_SAVE( r.url() ) && r.ok() );
+		await page.locator( '.maestro-toolbar .maestro-panel .maestro-reset-item' ).click();
+		await reset;
+
+		// The pristine dashicons-admin-post is core's pin SVG on 7.2.
 		await expect( img ).toHaveClass( /\bsvg-icon\b/ );
 		await expect( img ).not.toHaveClass( /dashicons-book/ );
 		await expect( img.locator( 'svg' ) ).toHaveCount( 1 );

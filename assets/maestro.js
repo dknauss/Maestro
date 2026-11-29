@@ -29,6 +29,19 @@ window.maestroBuild = '1.11.1';
 	}
 
 	var D = window.maestroData;
+
+	// WordPress 7.2+ draws many Dashicons as inline SVG (menu-header.php). The
+	// server sends that SVG per Dashicon class (Assets::admin_svg_icons()), so
+	// the preview and the picker can show what the menu will (#287).
+	function coreSvgFor( icon ) {
+		var map = D.adminSvgIcons;
+		var has = Object.prototype.hasOwnProperty;
+		if ( ! map || ! map.names || ! map.svgs || typeof icon !== 'string' || ! has.call( map.names, icon ) ) {
+			return '';
+		}
+		var name = map.names[ icon ];
+		return has.call( map.svgs, name ) ? map.svgs[ name ] : '';
+	}
 	var I = D.i18n;
 
 	// Flat working model: slug -> { title, icon, hiddenRoles, isSub, parent? }.
@@ -1401,12 +1414,18 @@ window.maestroBuild = '1.11.1';
 					b.classList.add( 'is-current' );
 					b.setAttribute( 'aria-pressed', 'true' );
 				}
-				var glyph = el( 'span', set.type === 'class' ? 'dashicons ' + ic.class : 'maestro-icon-mask' );
+				var coreSvg = set.type === 'class' ? coreSvgFor( ic.class ) : '';
+				var glyph = el( 'span', set.type !== 'class' ? 'maestro-icon-mask' : ( coreSvg ? 'maestro-icon-svg' : 'dashicons ' + ic.class ) );
 				glyph.setAttribute( 'aria-hidden', 'true' );
 				if ( set.type === 'class' ) {
 					b.dataset.maestroIcon = ic.class;
+					if ( coreSvg ) {
+						// Core's own registry SVG, sanitised to svg/path/polygon.
+						glyph.innerHTML = coreSvg;
+					}
 				} else {
 					glyph.style.setProperty( '--maestro-icon', 'url("' + id + '")' );
+					glyph.style.setProperty( '--maestro-icon-size', window.maestroLogic.maskIconSize( id ) + 'px' );
 				}
 				b.appendChild( glyph );
 				b.addEventListener( 'click', function ( e ) { e.preventDefault(); choose( id, set.id ); } );
@@ -2388,8 +2407,10 @@ window.maestroBuild = '1.11.1';
 		li.classList.toggle( 'maestro-mask-icon', masked );
 		if ( masked ) {
 			li.style.setProperty( '--maestro-icon', 'url("' + icon.replace( /"/g, '%22' ) + '")' );
+			li.style.setProperty( '--maestro-icon-size', window.maestroLogic.maskIconSize( icon ) + 'px' );
 		} else {
 			li.style.removeProperty( '--maestro-icon' );
+			li.style.removeProperty( '--maestro-icon-size' );
 		}
 
 		// A URL icon (UpdraftPlus, miniOrange SAML, ...) is printed by core as an
@@ -2448,7 +2469,15 @@ window.maestroBuild = '1.11.1';
 			} );
 		}
 
-		if ( /^dashicons-/.test( icon ) ) {
+		if ( /^dashicons-/.test( icon ) && coreSvgFor( icon ) ) {
+			// WordPress 7.2+ draws this Dashicon as its registry SVG: mirror
+			// menu-header.php's markup, so Reset after a saved override and a
+			// fresh pick both preview what a reload shows (#287).
+			keep.push( 'dashicons-before', 'svg-icon' );
+			img.className = keep.join( ' ' );
+			img.innerHTML = coreSvgFor( icon );
+			clearBg();
+		} else if ( /^dashicons-/.test( icon ) ) {
 			// Dashicon glyph: font class, no background image.
 			keep.push( 'dashicons-before', icon );
 			img.className = keep.join( ' ' );
@@ -2523,6 +2552,7 @@ window.maestroBuild = '1.11.1';
 		// only the mark and the preview's inline override need resetting.
 		li.classList.toggle( 'maestro-mask-icon', snap.masked );
 		li.style.removeProperty( '--maestro-icon' );
+		li.style.removeProperty( '--maestro-icon-size' );
 	}
 
 	/* ---------- visibility picker ----------------------------------------- */

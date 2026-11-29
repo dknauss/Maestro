@@ -34,6 +34,15 @@ if ( ! class_exists( 'WP_Icons_Registry' ) ) {
 		public function get_registered_icons( $search = '' ) {
 			return array();
 		}
+		/**
+		 * WordPress 7.2.
+		 *
+		 * @param string $dashicon
+		 * @return string|null
+		 */
+		public function get_admin_icon_name_for_dashicon( $dashicon ) {
+			return null;
+		}
 	}
 }
 
