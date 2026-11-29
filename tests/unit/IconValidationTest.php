@@ -119,4 +119,33 @@ class IconValidationTest extends TestCase {
 		$this->assertSame( 20, Config::mask_icon_size( 'data:image/svg+xml;base64,!!!' ) );
 		$this->assertSame( 20, Config::mask_icon_size( '' ) );
 	}
+	/* ---- upgrade_bootstrap_icon() : pre-1.11.2 outline icons gain a stroke -- */
+
+	public function test_every_legacy_outline_icon_upgrades_to_the_bundled_one() {
+		$file  = json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/assets/icons-bootstrap.json' ), true );
+		$srcs  = array_column( $file['icons'], 'src' );
+		$count = 0;
+		foreach ( $srcs as $src ) {
+			$svg = base64_decode( substr( $src, strlen( 'data:image/svg+xml;base64,' ) ) );
+			if ( false === strpos( $svg, Config::BOOTSTRAP_OUTLINE_STROKE ) ) {
+				// A solid icon: never touched.
+				$this->assertSame( $src, Config::upgrade_bootstrap_icon( $src ) );
+				continue;
+			}
+			// Its pre-1.11.2 form, without the stroke, upgrades to exactly the bundled value.
+			$legacy = 'data:image/svg+xml;base64,' . base64_encode( str_replace( Config::BOOTSTRAP_OUTLINE_STROKE . ' ', '', $svg ) );
+			$this->assertSame( $src, Config::upgrade_bootstrap_icon( $legacy ) );
+			// And the current value is stable.
+			$this->assertSame( $src, Config::upgrade_bootstrap_icon( $src ) );
+			++$count;
+		}
+		$this->assertSame( 194, $count );
+	}
+
+	public function test_upgrade_leaves_other_icons_alone() {
+		$this->assertSame( 'dashicons-admin-post', Config::upgrade_bootstrap_icon( 'dashicons-admin-post' ) );
+		$this->assertSame( '', Config::upgrade_bootstrap_icon( '' ) );
+		$other = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 0h16v16H0z"/></svg>' );
+		$this->assertSame( $other, Config::upgrade_bootstrap_icon( $other ) );
+	}
 }

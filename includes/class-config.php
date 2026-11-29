@@ -179,6 +179,14 @@ class Config {
 	const DEFAULT_MASK_ICON_SIZE = 20;
 
 	/**
+	 * The stroke bin/generate-bootstrap-icons.mjs adds to Bootstrap outline
+	 * icons (OUTLINE_STROKE there). Keep the two identical.
+	 *
+	 * @var string
+	 */
+	const BOOTSTRAP_OUTLINE_STROKE = 'stroke="#a7aaad" stroke-width="0.5" stroke-linejoin="round"';
+
+	/**
 	 * Maximum byte length of a 'url'-form icon (http(s)/protocol-relative/
 	 * root-relative image URL). 2 KB is above the practical browser URL limit,
 	 * so it never rejects a real image URL while bounding a hostile multi-KB
@@ -286,9 +294,66 @@ class Config {
 	public function get() {
 		if ( null === $this->cache ) {
 			$stored      = get_option( MAESTRO_OPTION, array() );
-			$this->cache = is_array( $stored ) ? $stored : array();
+			$this->cache = is_array( $stored ) ? self::upgrade_icons( $stored ) : array();
 		}
 		return $this->cache;
+	}
+
+	/**
+	 * Bring stored icons up to the current bundled form, on read.
+	 *
+	 * Self-healing like the schema migration: nothing is written until the
+	 * next save, which stores the upgraded value. See upgrade_bootstrap_icon().
+	 *
+	 * @param array $config Stored config.
+	 * @return array
+	 */
+	private static function upgrade_icons( array $config ) {
+		if ( empty( $config['items'] ) || ! is_array( $config['items'] ) ) {
+			return $config;
+		}
+		foreach ( $config['items'] as $slug => $item ) {
+			if ( is_array( $item ) && isset( $item['icon'] ) && is_string( $item['icon'] ) ) {
+				$config['items'][ $slug ]['icon'] = self::upgrade_bootstrap_icon( $item['icon'] );
+			}
+		}
+		return $config;
+	}
+
+	/**
+	 * A Bootstrap outline icon as stored before 1.11.2, with the stroke the
+	 * current set adds; any other icon unchanged.
+	 *
+	 * The generator now strokes outline icons so their 1-unit lines match the
+	 * 1.5px lines of WordPress 7.2's own menu icons (bin/generate-bootstrap-
+	 * icons.mjs, OUTLINE_STROKE). An icon saved earlier still carries the old
+	 * data-URI, which the picker would no longer recognise as a Bootstrap
+	 * icon. includes/icons-bootstrap-legacy.php lists those old data-URIs by
+	 * hash, and the stroke goes in exactly as the generator adds it.
+	 *
+	 * @param string $icon Stored icon value.
+	 * @return string
+	 */
+	public static function upgrade_bootstrap_icon( $icon ) {
+		static $legacy = null;
+
+		$icon   = (string) $icon;
+		$prefix = 'data:image/svg+xml;base64,';
+		if ( 0 !== strpos( $icon, $prefix ) || strlen( $icon ) > self::MAX_DATA_URI_BYTES ) {
+			return $icon;
+		}
+		if ( null === $legacy ) {
+			$legacy = require __DIR__ . '/icons-bootstrap-legacy.php';
+		}
+		if ( ! isset( $legacy[ md5( $icon ) ] ) ) {
+			return $icon;
+		}
+		$svg = base64_decode( substr( $icon, strlen( $prefix ) ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Upgrading a bundled icon's data-URI.
+		if ( false === $svg || 0 !== strpos( $svg, '<svg ' ) ) {
+			return $icon;
+		}
+		$svg = '<svg ' . self::BOOTSTRAP_OUTLINE_STROKE . ' ' . substr( $svg, 5 );
+		return $prefix . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Re-encoding the upgraded data-URI.
 	}
 
 	/**
