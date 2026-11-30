@@ -39,7 +39,7 @@ Phase 28, so it is worth re-checking at 7.1 final rather than assumed either way
 
 ### ✅ WP71-01 — the entry point appeared where the menu does not
 
-**Closed by [#156](https://github.com/dknauss/Maestro/pull/156) (`68f7d6f`).**
+**Closed by [#156](https://github.com/newlocalmedia/Maestro/pull/156) (`68f7d6f`).**
 
 7.1 renders the toolbar persistently in the Post and Site Editors. `Admin_Bar::node()`
 gates only on `is_admin()` and capability, and both editors are admin screens — so
@@ -294,7 +294,7 @@ first is cheap insurance against designing around a bug core has already fixed.
 
 ## What the green 7.1 suite does and does not prove
 
-[#159](https://github.com/dknauss/Maestro/pull/159) (merged as `0e3b45e`, CI green, built on
+[#159](https://github.com/newlocalmedia/Maestro/pull/159) (merged as `0e3b45e`, CI green, built on
 top of the WP71-01 guard) declares `Tested up to: 7.1` and moves the wp-env pin to
 `#7.1-branch`. Its backing is real: the full suite ran against `7.1-RC4-63322` —
 unit 167, JS 83, integration 129, e2e 56, phpcs and PHPStan clean.
@@ -315,7 +315,7 @@ on re-run. The suite shares one WordPress instance and one option row, which
 `tests/e2e/fixtures.ts` already documents as an isolation hazard. It will bite CI
 eventually and is worth its own todo.
 
-**Landed since, and unrelated to 7.1:** [#157](https://github.com/dknauss/Maestro/pull/157)
+**Landed since, and unrelated to 7.1:** [#157](https://github.com/newlocalmedia/Maestro/pull/157)
 (dependabot, `@axe-core/playwright` 4.12.1 → 4.13.0) merged as `ffc83ed`.
 
 ---

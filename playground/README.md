@@ -25,7 +25,7 @@ Not suited for hosted demos — it requires a local build.
 ### [`blueprint-hosted.json`](blueprint-hosted.json) — hosted, tracks `main` (bleeding edge)
 
 Playground URL:
-`https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-hosted.json`
+`https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-hosted.json`
 
 Installs the plugin from a **clean rolling ZIP built from `main`** — the
 `playground-demo` prerelease asset published by
@@ -42,10 +42,10 @@ unreleased work.
 ### [`blueprint-stable.json`](blueprint-stable.json) — hosted, latest release
 
 Playground URL:
-`https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-stable.json`
+`https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-stable.json`
 
 Installs the plugin from the latest GitHub **release ZIP** —
-`https://github.com/dknauss/Maestro/releases/latest/download/maestro-menu-editor.zip`,
+`https://github.com/newlocalmedia/Maestro/releases/latest/download/maestro-menu-editor.zip`,
 fetched through the Playground CORS proxy (direct GitHub asset URLs fail CORS in
 the browser runtime). The `/releases/latest/download/` path always resolves to
 the newest release's asset, so this is byte-identical to what users install and
@@ -56,7 +56,7 @@ from the README. The release asset is built and attached by the release workflow
 ### [`blueprint-ux-lab.json`](blueprint-ux-lab.json) — hosted UX lab, tracks `main`
 
 Playground URL:
-`https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-ux-lab.json`
+`https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-ux-lab.json`
 
 The `main` demo plus the hard cases, for trying and reviewing the interface:
 
@@ -73,7 +73,7 @@ The `main` demo plus the hard cases, for trying and reviewing the interface:
 The hosted blueprint fetches both files from `main`.
 [`ux-lab/blueprint-local.json`](ux-lab/blueprint-local.json) is the local
 version: `npm run ux:gallery` mounts the built plugin and both files before it
-runs, then photographs every state for the [UX gallery](https://dknauss.github.io/Maestro/)
+runs, then photographs every state for the [UX gallery](https://newlocalmedia.github.io/Maestro/)
 (see TESTING.md, "UX gallery").
 
 ## Release rule

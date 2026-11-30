@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: maestro-menu-editor.php
-msgid "https://github.com/dknauss/Maestro/"
+msgid "https://github.com/newlocalmedia/Maestro/"
 msgstr ""
 
 #. Description of the plugin
@@ -31,12 +31,12 @@ msgstr ""
 
 #. Author of the plugin
 #: maestro-menu-editor.php
-msgid "Dan Knauss"
+msgid "New Local Media"
 msgstr ""
 
 #. Author URI of the plugin
 #: maestro-menu-editor.php
-msgid "https://dan.knauss.ca/"
+msgid "https://newlocalmedia.com/"
 msgstr ""
 
 #: includes/class-admin-bar.php:73

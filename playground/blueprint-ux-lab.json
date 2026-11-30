@@ -27,7 +27,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
-				"url": "https://wordpress-playground-cors-proxy.net/?https://github.com/dknauss/Maestro/releases/download/playground-demo/maestro-menu-editor.zip"
+				"url": "https://wordpress-playground-cors-proxy.net/?https://github.com/newlocalmedia/Maestro/releases/download/playground-demo/maestro-menu-editor.zip"
 			},
 			"options": {
 				"activate": true,
@@ -42,7 +42,7 @@
 			"path": "/wordpress/wp-content/mu-plugins/maestro-ux-lab.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/dknauss/Maestro/main/playground/ux-lab/maestro-ux-lab.php"
+				"url": "https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/ux-lab/maestro-ux-lab.php"
 			},
 			"progress": {
 				"caption": "Adding the lab menus"
@@ -53,7 +53,7 @@
 			"path": "/wordpress/maestro-ux-lab-seed.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/dknauss/Maestro/main/playground/ux-lab/seed.php"
+				"url": "https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/ux-lab/seed.php"
 			}
 		},
 		{

@@ -4,7 +4,7 @@ name: UX gallery
 # tablet, and phone sizes with `npm run ux:gallery`.
 #
 #   - On a push to main, publishes the gallery to GitHub Pages:
-#     https://dknauss.github.io/Maestro/
+#     https://newlocalmedia.github.io/Maestro/
 #     (Settings → Pages → Source must be "GitHub Actions".)
 #   - On a pull request that touches the editor, uploads the gallery as the
 #     `ux-gallery` artifact so a reviewer can compare it with the published one.

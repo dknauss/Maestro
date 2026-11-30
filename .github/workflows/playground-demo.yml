@@ -7,7 +7,7 @@ name: Playground demo asset
 # it under a FIXED asset name on a rolling PRERELEASE tagged `playground-demo`. That
 # gives the main demo a stable, always-latest URL:
 #
-#   https://github.com/dknauss/Maestro/releases/download/playground-demo/maestro-menu-editor.zip
+#   https://github.com/newlocalmedia/Maestro/releases/download/playground-demo/maestro-menu-editor.zip
 #
 # blueprint-hosted.json installs it through the CORS proxy (git:directory is broken in
 # the browser Playground — `createHash is not a function`).
