@@ -33,13 +33,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # --accept: 403/429/503 are what github.com and other rate-limited hosts
+      # send a busy runner, not proof a link is broken. github.com blob pages
+      # began answering 503 to runner requests on 2026-11-30 (runs 233-236).
       - name: Run lychee link checker
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --verbose
             --no-progress
-            --accept '200,202,206,403,429'
+            --accept '200,202,206,403,429,503'
             --exclude 'www\.gnu\.org'
             --max-retries 2
             --timeout 20
