@@ -27,7 +27,7 @@ separate prototype; #167/#168 stay watch-only.
 **Release prep — 1.11.2 (2026-11-30).** Patch release for SVG icon sizing
 by viewBox grid, a 0.5 stroke (heavier lines) on Bootstrap's 194 outline icons with
 upgrade-on-read for saved ones, and #287 parts 1 and 2 (7.2 Dashicon SVGs in
-Reset and the picker), all in #300, plus the wp.org readme rewrite (#298) and
+Reset and the picker), all in #300, plus the wp.org readme rewrite (#298), the "white label" tag (#301) and
 dev-dependency bumps (#288, #289, #293, #294). Dan chose to ship before WP 7.2
 final (Dec 8) after the 7.2-RC3 smoke test passed. `.wp-env.json` stays on
 7.1.3 until #296 lands. #287 part 3 is for 1.12. Dan pushes the `v1.11.2` tag.
