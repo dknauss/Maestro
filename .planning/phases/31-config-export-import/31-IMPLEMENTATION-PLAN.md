@@ -4,7 +4,7 @@ Status: implemented on `feat/config-export-import`; verification/PR review in pr
 Execution update: local access restored, actual repository found under `Code/dknauss`;
 all local branches/worktrees checked before creating the isolated feature branch.
 Reviewed: 2026-10-24 against GitHub main d34a576 (#260).
-Requirements: PORT-01, PORT-02. Issue: https://github.com/dknauss/Maestro/issues/216
+Requirements: PORT-01, PORT-02. Issue: https://github.com/newlocalmedia/Maestro/issues/216
 
 ## Goal and scope
 

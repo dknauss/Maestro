@@ -19,7 +19,7 @@ Every WordPress site collects menu clutter. A dozen plugins each claim a top-lev
 
 **Every feature is free.** Hide items by role, by person or with visibility groups, preview the menu as a role, and copy your menu to another site. It's all in the plugin you install here, with no Pro version and no upsell.
 
-**Try it before you install.** [Launch a live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-hosted.json) in WordPress Playground. It opens a throwaway site with Maestro already in edit mode and a test user for each role, so you can switch accounts and see per-role hiding in action.
+**Try it before you install.** [Launch a live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-hosted.json) in WordPress Playground. It opens a throwaway site with Maestro already in edit mode and a test user for each role, so you can switch accounts and see per-role hiding in action.
 
 = Features =
 
@@ -47,7 +47,7 @@ Maestro does nothing on your public pages: no extra queries, and nothing added t
 * **One cached query in the admin,** and none with a persistent object cache like Redis or Memcached.
 * **Small download,** about 290 KB. Nearly a third of that is Bootstrap Icons, which load only when you open that tab.
 
-Full method and numbers: [config size vs. page-load cost](https://github.com/dknauss/Maestro/blob/main/docs/performance/config-size-and-page-load.md). (Timings measured 2026-08-03 on WordPress 7.0 and PHP 8.3.)
+Full method and numbers: [config size vs. page-load cost](https://github.com/newlocalmedia/Maestro/blob/main/docs/performance/config-size-and-page-load.md). (Timings measured 2026-08-03 on WordPress 7.0 and PHP 8.3.)
 
 = Accessible, and ready in six languages =
 
@@ -57,7 +57,7 @@ Maestro ships with Spanish, German, Japanese, French, Brazilian Portuguese and I
 
 = For developers =
 
-Maestro stores only your changes, as a sparse delta in one option, and replays them over the menu WordPress builds on each admin load. The `maestro_capability` filter hands editing rights to a custom capability instead of `manage_options`. The architecture, REST endpoint and design notes are in the [spec on GitHub](https://github.com/dknauss/Maestro/blob/main/SPEC.md#architecture).
+Maestro stores only your changes, as a sparse delta in one option, and replays them over the menu WordPress builds on each admin load. The `maestro_capability` filter hands editing rights to a custom capability instead of `manage_options`. The architecture, REST endpoint and design notes are in the [spec on GitHub](https://github.com/newlocalmedia/Maestro/blob/main/SPEC.md#architecture).
 
 == Installation ==
 

@@ -1,21 +1,21 @@
 # Maestro
 
-[![CI](https://github.com/dknauss/Maestro/actions/workflows/ci.yml/badge.svg)](https://github.com/dknauss/Maestro/actions/workflows/ci.yml) [![Latest Tag](https://img.shields.io/github/v/tag/dknauss/Maestro)](https://github.com/dknauss/Maestro/tags) [![Docs](https://img.shields.io/badge/docs-available-0a7ea4.svg)](docs/)
+[![CI](https://github.com/newlocalmedia/Maestro/actions/workflows/ci.yml/badge.svg)](https://github.com/newlocalmedia/Maestro/actions/workflows/ci.yml) [![Latest Tag](https://img.shields.io/github/v/tag/dknauss/Maestro)](https://github.com/newlocalmedia/Maestro/tags) [![Docs](https://img.shields.io/badge/docs-available-0a7ea4.svg)](docs/)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg?logo=wordpress&logoColor=white)](https://wordpress.org/)
 [![Tested up to WP 7.2](https://img.shields.io/badge/tested%20up%20to-WP%207.2-21759b.svg?logo=wordpress&logoColor=white)](https://wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg?logo=php&logoColor=white)](https://www.php.net/)
-[![▶ Playground (latest release)](https://img.shields.io/badge/▶_Playground-Latest_release-3858e9.svg?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-stable.json) [![▶ Playground (main)](https://img.shields.io/badge/▶_Playground-main_branch-6e40c9.svg?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-hosted.json)
+[![▶ Playground (latest release)](https://img.shields.io/badge/▶_Playground-Latest_release-3858e9.svg?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-stable.json) [![▶ Playground (main)](https://img.shields.io/badge/▶_Playground-main_branch-6e40c9.svg?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-hosted.json)
 [![WordPress.org](https://img.shields.io/badge/WordPress.org-Install-21759b.svg?logo=wordpress&logoColor=white)](https://wordpress.org/plugins/maestro-menu-editor/)
-[![UX gallery](https://img.shields.io/badge/UX_gallery-Every_state-d63638.svg)](https://dknauss.github.io/Maestro/) [![▶ Playground (UX lab)](https://img.shields.io/badge/▶_Playground-UX_lab-d63638.svg?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-ux-lab.json)
+[![UX gallery](https://img.shields.io/badge/UX_gallery-Every_state-d63638.svg)](https://newlocalmedia.github.io/Maestro/) [![▶ Playground (UX lab)](https://img.shields.io/badge/▶_Playground-UX_lab-d63638.svg?logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-ux-lab.json)
 
 ![Maestro banner](.wordpress-org/banner-1544x500.png)
 
 In-place editing of the WordPress admin menu — rename items, reorder them, swap top-level icons, and hide items per role, per person or per visibility group. Preview the menu as a role, widen it, and copy a finished configuration to another site with export/import. Global configuration, no separate settings screen: the editor is toggled from the admin bar and operates on the menu itself.
 
-**▶ [Try it live in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-stable.json)** — boots a throwaway site with the plugin active in edit mode, User Switching with a "Viewing as" admin-bar user switcher, and named test users (Adam Admin, Emma Editor, Andy Author, Carrie Contributor, Steven Subscriber; logins `editor` / `author` / `contributor` / `subscriber`, password `password`) so you can try per-role visibility by switching users. This demo installs the **latest released version**. ([Development build (main)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-hosted.json) also available.)
+**▶ [Try it live in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-stable.json)** — boots a throwaway site with the plugin active in edit mode, User Switching with a "Viewing as" admin-bar user switcher, and named test users (Adam Admin, Emma Editor, Andy Author, Carrie Contributor, Steven Subscriber; logins `editor` / `author` / `contributor` / `subscriber`, password `password`) so you can try per-role visibility by switching users. This demo installs the **latest released version**. ([Development build (main)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-hosted.json) also available.)
 
-**[UX gallery](https://dknauss.github.io/Maestro/)** — every editor state (the saved menu, edit mode, a selected item, a long submenu, the icon, visibility, profiles, preview, and settings dialogs, and the tour) photographed at desktop, tablet, and phone sizes from the `main` build, in a lab site with the hard cases: a long list of plugin menus, image icons, a ten-item submenu, a custom role, and saved rules. **[Open the UX lab in Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-ux-lab.json)** to try those cases yourself.
+**[UX gallery](https://newlocalmedia.github.io/Maestro/)** — every editor state (the saved menu, edit mode, a selected item, a long submenu, the icon, visibility, profiles, preview, and settings dialogs, and the tour) photographed at desktop, tablet, and phone sizes from the `main` build, in a lab site with the hard cases: a long list of plugin menus, image icons, a ten-item submenu, a custom role, and saved rules. **[Open the UX lab in Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-ux-lab.json)** to try those cases yourself.
 
 ## Try the new selected-row controls (prototype)
 
@@ -24,12 +24,12 @@ controls (rename, move up, move down and a **More** menu for visibility, reset
 and separators) appear on the menu item itself instead of in the toolbar along
 the bottom of the screen, and the item's icon becomes the button for choosing a
 new one. It is a prototype on its own branch
-([#261](https://github.com/dknauss/Maestro/pull/261)) and is not in a release
+([#261](https://github.com/newlocalmedia/Maestro/pull/261)) and is not in a release
 yet, so the released plugin and the demos above still use the bottom toolbar.
 
-- **▶ [Open the prototype in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/proto/selected-row-controls/playground/blueprint-row-controls.json)** — a throwaway site in your browser, already in edit mode.
-- **[Tester guide](https://newlocalmedia.github.io/guides/maestro-prototype-testing/)** — what changed, and five to ten minutes of things to try on a desktop, a phone or the keyboard. ([Copy on the prototype branch](https://github.com/dknauss/Maestro/blob/proto/selected-row-controls/docs/testing-row-controls-prototype.md).)
-- **[Send feedback](https://github.com/dknauss/Maestro/issues/new?template=03-prototype-feedback.yml)** — a short form; every field but the first is optional, and screenshots are welcome.
+- **▶ [Open the prototype in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/proto/selected-row-controls/playground/blueprint-row-controls.json)** — a throwaway site in your browser, already in edit mode.
+- **[Tester guide](https://newlocalmedia.github.io/guides/maestro-prototype-testing/)** — what changed, and five to ten minutes of things to try on a desktop, a phone or the keyboard. ([Copy on the prototype branch](https://github.com/newlocalmedia/Maestro/blob/proto/selected-row-controls/docs/testing-row-controls-prototype.md).)
+- **[Send feedback](https://github.com/newlocalmedia/Maestro/issues/new?template=03-prototype-feedback.yml)** — a short form; every field but the first is optional, and screenshots are welcome.
 
 ## Screenshots
 
@@ -202,8 +202,8 @@ in the editor, then use **Switch To** (admin bar) to view the menu as that user.
 
 > **Hosted Playground:** two hosted blueprints are available, both served from `main` so their URLs are stable:
 >
-> - **[Latest release demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-stable.json)** — [`playground/blueprint-stable.json`](playground/blueprint-stable.json) installs the plugin from the latest GitHub release ZIP (`/releases/latest/download/`, through the Playground CORS proxy) — byte-identical to a release, and it always tracks the newest one. This is the primary "Try it live" link.
-> - **[Development build (main)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-hosted.json)** — [`playground/blueprint-hosted.json`](playground/blueprint-hosted.json) installs the current `main` build from the rolling `playground-demo` pre-release ZIP (`/releases/download/playground-demo/`, through the Playground CORS proxy), which CI refreshes on every push to `main`. Use this to preview unreleased changes.
+> - **[Latest release demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-stable.json)** — [`playground/blueprint-stable.json`](playground/blueprint-stable.json) installs the plugin from the latest GitHub release ZIP (`/releases/latest/download/`, through the Playground CORS proxy) — byte-identical to a release, and it always tracks the newest one. This is the primary "Try it live" link.
+> - **[Development build (main)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-hosted.json)** — [`playground/blueprint-hosted.json`](playground/blueprint-hosted.json) installs the current `main` build from the rolling `playground-demo` pre-release ZIP (`/releases/download/playground-demo/`, through the Playground CORS proxy), which CI refreshes on every push to `main`. Use this to preview unreleased changes.
 >
 > The local [`playground/blueprint.json`](playground/blueprint.json) mounts the working tree instead.
 

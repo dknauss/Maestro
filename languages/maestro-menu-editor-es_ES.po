@@ -22,8 +22,8 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: maestro-menu-editor.php
-msgid "https://github.com/dknauss/Maestro/"
-msgstr "https://github.com/dknauss/Maestro/"
+msgid "https://github.com/newlocalmedia/Maestro/"
+msgstr "https://github.com/newlocalmedia/Maestro/"
 
 #. Description of the plugin
 #: maestro-menu-editor.php

@@ -75,7 +75,7 @@ screen-reader fixes in #263; a real VoiceOver and iPad pass remains Dan's.
 ## Phase 31 implementation — 2026-10-26
 
 1.9.0 shipped without export/import (tag `v1.9.0`, 2026-10-25). Phase 31 is in
-[#263](https://github.com/dknauss/Maestro/pull/263), now merged up with 1.9.0, #265 and #266-#268, for the next release. It includes
+[#263](https://github.com/newlocalmedia/Maestro/pull/263), now merged up with 1.9.0, #265 and #266-#268, for the next release. It includes
 private-rule preservation, fresh server-owned menu inventory, explicit
 analyze/apply, versioned JSON, canceled-reload recovery and full report
 downloads. Settings, and with it export/import, stays desktop-only (961px and up).
@@ -103,9 +103,9 @@ See: .planning/PROJECT.md (updated 2026-07-03)
 implementation (#248 and #251). Real touch-device acceptance remains open.
 Main includes #251 (`9802065`).
 Dan passed all desktop human checks for Phases 27–29 on 2026-10-23, using
-main `312c8b7` (#244); its [post-merge CI](https://github.com/dknauss/Maestro/actions/runs/39914443207) passed. Phase 29
+main `312c8b7` (#244); its [post-merge CI](https://github.com/newlocalmedia/Maestro/actions/runs/39914443207) passed. Phase 29
 ("All other roles", #214) merged in #243 as `c940902`, including atomic refusal
-of over-limit bulk selections. [Post-merge CI](https://github.com/dknauss/Maestro/actions/runs/39909963498) passed. Phase 27's five plans are
+of over-limit bulk selections. [Post-merge CI](https://github.com/newlocalmedia/Maestro/actions/runs/39909963498) passed. Phase 27's five plans are
 on main: #242 included the commits from #241, which is superseded. Phase 30
 (view-as-role) is implemented through #251; Phase 31 (export/import) is unplanned.
 Release sequence: width v1.7.0, profiles v1.8.0 (release code merged in #242),

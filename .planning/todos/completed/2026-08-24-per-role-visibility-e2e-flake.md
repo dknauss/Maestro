@@ -26,7 +26,7 @@ failure or repeated full runs establish that it no longer reproduces.
 - **2026-08-24**, local full run in CI's order (`npm run test:php` then
   `npm run test:e2e`): failed. Re-run in isolation immediately afterwards:
   passed. 64 passed / 1 failed on the full run.
-- **First seen in [#159](https://github.com/dknauss/Maestro/pull/159)**, and
+- **First seen in [#159](https://github.com/newlocalmedia/Maestro/pull/159)**, and
   recorded there as timing out on a first full e2e run, passing in isolation and
   on re-run. Not introduced by that PR.
 
@@ -220,7 +220,7 @@ watch the E2E job duration on the next few runs and reconsider if it moves much.
 ## ✅ CONFIRMED 2026-08-24 — by CI, on the run that added the artefact upload
 
 The experiment could not be forced locally. CI answered it unprompted, on the very
-PR that made failures diagnosable ([#182](https://github.com/dknauss/Maestro/pull/182),
+PR that made failures diagnosable ([#182](https://github.com/newlocalmedia/Maestro/pull/182),
 run `32789152952`):
 
 ```

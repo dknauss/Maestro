@@ -271,7 +271,7 @@ npm run ux:gallery                # builds the plugin, starts the lab, writes ux
 runs the spec with its own config ([`playwright.ux-gallery.config.ts`](playwright.ux-gallery.config.ts), so
 `npm run test:e2e` never picks it up), and builds the page with
 [`bin/build-ux-gallery.mjs`](bin/build-ux-gallery.mjs). CI's `ux-gallery.yml` publishes the `main` gallery to
-<https://dknauss.github.io/Maestro/>, and attaches it as the `ux-gallery`
+<https://newlocalmedia.github.io/Maestro/>, and attaches it as the `ux-gallery`
 artifact on pull requests that touch the editor.
 
 To add a state, add an entry to `STATES` in the spec: an `id`, a `title`, a

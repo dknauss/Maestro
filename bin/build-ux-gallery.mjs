@@ -102,14 +102,14 @@ footer { max-width: 1400px; margin: 0 auto; padding: 18px 16px 40px; color: var(
 <p>Every editor state in the Maestro UX lab, at desktop, tablet, and phone sizes. The lab is a WordPress site with a long list of plugin menus, image icons, a ten-item submenu, a custom role, named users in every role, and saved settings. Select a picture for full size.${
 	problems ? ` <strong class="error">${ problems } capture${ problems === 1 ? '' : 's' } had a problem; see the red notes.</strong>` : ''
 }</p>
-<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dknauss/Maestro/main/playground/blueprint-ux-lab.json">Open the UX lab in Playground</a> to try any of these yourself.</p>
+<p><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-ux-lab.json">Open the UX lab in Playground</a> to try any of these yourself.</p>
 <nav aria-label="States">${ nav }</nav>
 </header>
 <main>
 ${ sections }
 </main>
 <footer>Built ${ escape( generated ) }${
-	commit ? ` from <a href="https://github.com/dknauss/Maestro/commit/${ escape( commit ) }">${ escape( commit.slice( 0, 7 ) ) }</a>` : ''
+	commit ? ` from <a href="https://github.com/newlocalmedia/Maestro/commit/${ escape( commit ) }">${ escape( commit.slice( 0, 7 ) ) }</a>` : ''
 } by <code>npm run ux:gallery</code>.</footer>
 </body>
 </html>

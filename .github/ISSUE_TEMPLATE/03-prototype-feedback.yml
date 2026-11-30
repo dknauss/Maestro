@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for trying the selected-row controls prototype. Short notes are fine, and every field except the first is optional. The tester guide is in [docs/testing-row-controls-prototype.md](https://github.com/dknauss/Maestro/blob/proto/selected-row-controls/docs/testing-row-controls-prototype.md).
+        Thanks for trying the selected-row controls prototype. Short notes are fine, and every field except the first is optional. The tester guide is in [docs/testing-row-controls-prototype.md](https://github.com/newlocalmedia/Maestro/blob/proto/selected-row-controls/docs/testing-row-controls-prototype.md).
   - type: textarea
     id: impression
     attributes:

@@ -15,7 +15,7 @@
 - [~] **v1.6.0 Separator editing** — minor release cut 2026-09-23, tagged `v1.6.0` on merge of the release PR; the WordPress.org deploy awaits approval. Ships separator add/move/remove (#197), the Admin Menu Editor warning (#196), the image-icon preview fix and full Dashicons set (#195), the toolbar following a widened menu (#199), multisite network/user admin gating (#198), and the release-review fixes (#200).
 - [ ] **v1.7.0 Menu width** — Phase 28 alone (release decision, 2026-10-22: ship width now rather than wait for profiles). Release #232 merged; v1.7.0 is tagged and published on GitHub. Phase 28 desktop human checks passed 2026-10-23; real touch-device testing remains outstanding.
 - [ ] **v1.8 Hiding profiles** — Phase 27 (all five plans built on main; #242 includes the 27-05 commits from superseded #241; desktop human checks passed 2026-10-23; touch-device acceptance remains open).
-- [ ] **v1.9 Client-Site Workflow** — Phases 29–31 (planned 2026-10-09; renumbered from the provisional v1.7 on 2026-10-22). Three requests from one WordPress.org support thread that together cover setting up a client site: see what a role sees, hide from every other role in one step, carry the result to the next site. GitHub milestone [v1.9 Client-site workflow](https://github.com/dknauss/Maestro/milestone/1).
+- [ ] **v1.9 Client-Site Workflow** — Phases 29–31 (planned 2026-10-09; renumbered from the provisional v1.7 on 2026-10-22). Three requests from one WordPress.org support thread that together cover setting up a client site: see what a role sees, hide from every other role in one step, carry the result to the next site. GitHub milestone [v1.9 Client-site workflow](https://github.com/newlocalmedia/Maestro/milestone/1).
 
 - [ ] **v1.11 Acceptance & Polish** — Phases 32–37 (planned 2026-10-28; Dan's pick "A, plus B's registry set"). WordPress 7.1 registry icon set as the headline, the separator, stale-files and save-state todos, and prep for Dan's iPad, touch and VoiceOver passes → [plan](milestones/v1.11-ROADMAP.md)
 
@@ -68,7 +68,7 @@ the live `#adminmenuwrap` width. 28-02's `menu_width` should still stand down
 where something else already sets the width.
 
 
-### Bootstrap icon colour — [#172](https://github.com/dknauss/Maestro/issues/172)
+### Bootstrap icon colour — [#172](https://github.com/newlocalmedia/Maestro/issues/172)
 
 **Status (2026-10-27): built, a variant of (5) below.** Dan asked for it along
 with the icon picker grid/colour todo. It differs from (5) in two ways. `$menu[6]`
@@ -100,7 +100,7 @@ exactly — scheme-aware and state-aware, `#72aee6` on hover under `fresh`.
 
 Still true, and now verified against core source rather than inferred: there is no
 branch that emits inline `<svg>`, and 7.1's SVG Icon API is not wired into admin
-menu rendering at all — see [#162](https://github.com/dknauss/Maestro/issues/162).
+menu rendering at all — see [#162](https://github.com/newlocalmedia/Maestro/issues/162).
 The API cannot drive this. The *option list* was what needed correcting.
 
 Five options, cheapest first:
@@ -126,8 +126,8 @@ Five options, cheapest first:
 
 **Recommendation: (5).** It dominates (4) — same outcome, a fraction of the cost.
 
-**(4) is no longer coupled to [#167](https://github.com/dknauss/Maestro/issues/167) /
-[#168](https://github.com/dknauss/Maestro/issues/168).** The old recommendation
+**(4) is no longer coupled to [#167](https://github.com/newlocalmedia/Maestro/issues/167) /
+[#168](https://github.com/newlocalmedia/Maestro/issues/168).** The old recommendation
 tied it there because inheriting `currentColor` was thought to require inline
 `<svg>`, making it the same architectural bet. It does not, so icon colour no
 longer needs that bet — and (4)'s remaining edge is narrow: a mask is monochrome
@@ -139,7 +139,7 @@ The mechanism works; the migration is untested. Unexamined: the picker's preview
 rendering, the `menu-icon-*` class stripping at `class-replay.php:151`, collapsed
 and folded menu states, RTL, and where the per-item CSS should be enqueued.
 Measurement and CSS in
-[#172](https://github.com/dknauss/Maestro/issues/172#issuecomment-5388711826).
+[#172](https://github.com/newlocalmedia/Maestro/issues/172#issuecomment-5388711826).
 
 **Note:** there are two icon sets, `dashicons` and `bootstrap`, registered in
 `Assets::icon_sets()`. There is no third. Per #162, the 7.1 SVG Icon API does not
@@ -554,9 +554,9 @@ suggestions.." (ChrisL, 2026-10-07). Dan confirmed all three in the thread.
 they touch the same role-visibility surface, and they share decisions that
 should be made once.
 
-- [~] **Phase 29: Select-All Role Control** (merged in #243 as `c940902`; desktop checks passed; touch outstanding) — one control per role group that ticks every role the editing user does not hold ([#214](https://github.com/dknauss/Maestro/issues/214))
-- [ ] **Phase 30: View-as-Role Preview (read-only)** — filter the admin menu to what a chosen role sees, without switching user ([#215](https://github.com/dknauss/Maestro/issues/215))
-- [ ] **Phase 31: Config Export/Import** — a versioned JSON export and a validated import, for carrying a setup between sites ([#216](https://github.com/dknauss/Maestro/issues/216))
+- [~] **Phase 29: Select-All Role Control** (merged in #243 as `c940902`; desktop checks passed; touch outstanding) — one control per role group that ticks every role the editing user does not hold ([#214](https://github.com/newlocalmedia/Maestro/issues/214))
+- [ ] **Phase 30: View-as-Role Preview (read-only)** — filter the admin menu to what a chosen role sees, without switching user ([#215](https://github.com/newlocalmedia/Maestro/issues/215))
+- [ ] **Phase 31: Config Export/Import** — a versioned JSON export and a validated import, for carrying a setup between sites ([#216](https://github.com/newlocalmedia/Maestro/issues/216))
 
 ### Open decisions (shared; settle before the phase that needs them)
 
@@ -609,7 +609,7 @@ should be made once.
   7. The toolbar has an accessible Preview as button that opens a dialog containing a labelled native role selector and explicit Preview button at every width (desktop refinement approved 2026-10-24). Selecting alone does not navigate; pending saves must succeed before entry. A persistent read-only role banner, picker and Exit preview replace editing controls and survive the simulated role's missing Maestro access; exit changes no rules.
   8. No capability persistence or identity changes; REST, AJAX, cron and ordinary browsing are outside the exception. Tests prove viewer isolation, subtraction, filter cleanup before page callbacks and no preview writes.
   9. Zero regression across the same gates as Phase 29
-**Plans**: 30-01 server window ([#248](https://github.com/dknauss/Maestro/pull/248)) · 30-02 picker, banner, exit and parity e2e ([#251](https://github.com/dknauss/Maestro/pull/251)) — both merged; post-merge CI passed on `9802065`. Preview is restricted to the Dashboard and roles with `read`. Human acceptance remains open.
+**Plans**: 30-01 server window ([#248](https://github.com/newlocalmedia/Maestro/pull/248)) · 30-02 picker, banner, exit and parity e2e ([#251](https://github.com/newlocalmedia/Maestro/pull/251)) — both merged; post-merge CI passed on `9802065`. Preview is restricted to the Dashboard and roles with `read`. Human acceptance remains open.
 **Out of this phase**: editing inside the preview (the scope selector's role and person scopes) and "View as: [person]". Both stay in the todo.
 **Notes**: [view-as-role todo](todos/completed/2026-10-07-view-menu-as-role-preview.md)
 **Review**: high-risk diff (touches capability resolution) — mandatory deep review before merge
@@ -625,7 +625,7 @@ should be made once.
   4. Rules for menu items absent on the target are dropped, not stored (D4, decided 2026-10-23), and the user is told what was not applied
   5. An importing user without `list_users` cannot use import to destroy or write per-person rules (the boundary `sanitize()` and `reset()` already hold)
   6. Zero regression across the same gates as Phase 29
-**Plans**: [31 implementation plan](phases/31-config-export-import/31-IMPLEMENTATION-PLAN.md) — contract/inventory, REST/persistence, Settings workflow, verification/docs. Implementation merged in [#263](https://github.com/dknauss/Maestro/pull/263) and shipped in 1.10.0 (#271); human acceptance remains open.
+**Plans**: [31 implementation plan](phases/31-config-export-import/31-IMPLEMENTATION-PLAN.md) — contract/inventory, REST/persistence, Settings workflow, verification/docs. Implementation merged in [#263](https://github.com/newlocalmedia/Maestro/pull/263) and shipped in 1.10.0 (#271); human acceptance remains open.
 **Out of this phase**: named presets, a preset manager, bundled starter presets. They stay in the todo.
 **Notes**: [presets and export/import todo](todos/pending/2026-07-03-config-presets-export-import.md)
 **Review**: deep review done; findings and regression fixes are recorded in Phase 31 verification and #264, re-reviewed clean at `e2633c1` before #263 merged.
