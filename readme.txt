@@ -4,7 +4,7 @@ Donate link: https://github.com/sponsors/dknauss
 Tags: admin menu, menu editor, hide menu items, user roles, white label
 Requires at least: 6.4
 Tested up to: 7.2
-Stable tag: 1.11.1
+Stable tag: 1.11.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -164,6 +164,10 @@ If Maestro saves you time or brings you or your clients the joy of a tidy admin 
 
 == Changelog ==
 
+= 1.11.2 =
+* **Fixed: SVG icons match WordPress's own icons.** WordPress-tab icons now draw at the size WordPress 7.2 uses for its menu icons. Bootstrap icons are no longer a size too big beside them, and their outline icons use the same line weight. On WordPress 7.2, Reset and the Dashicons tab show the SVG that WordPress draws for a Dashicon.
+* Listing: a rewritten plugin description that leads with what Maestro does for you, and a "white label" tag in place of "dashboard".
+
 = 1.11.1 =
 * **Fixed: icon previews on WordPress 7.2.** WordPress 7.2 draws many core menu icons as inline SVG instead of a Dashicons glyph. Choosing **No icon**, an image or an image URL now replaces that SVG in the live preview instead of showing both, and **Reset** brings back the icon WordPress drew.
 * **Fixed: the WordPress icon tab lists each icon once on WordPress 7.2,** which registers most admin icons under two names.
@@ -314,6 +318,9 @@ If Maestro saves you time or brings you or your clients the joy of a tidy admin 
 * Editor: click-to-select with a shared panel, debounced single-flight autosave, and folded-mode neutralization.
 
 == Upgrade Notice ==
+
+= 1.11.2 =
+Draws SVG menu icons at the size and line weight of WordPress 7.2's own icons, and shows WordPress 7.2's SVG for Dashicons in the preview and picker.
 
 = 1.11.1 =
 Fixes icon previews with WordPress 7.2's SVG menu icons, count badges in item names, and iPad zoom and touch targets. Tested up to WordPress 7.2.

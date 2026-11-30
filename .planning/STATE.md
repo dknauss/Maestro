@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.11
 milestone_name: Acceptance & Polish
 status: release_prep
-stopped_at: "v1.11.1 release PR open 2026-11-17 (iPad fixes #279, count badges #284, WP 7.2 SVG icons #286; Tested up to 7.2). Awaits merge and Dan's v1.11.1 tag. Dan's hardware script skipped (no iPad), recorded in milestones/v1.11-ACCEPTANCE.md."
-last_updated: "2026-11-17T23:59:00.000Z"
-last_activity: "2026-11-17 — v1.11.1 release prep."
+stopped_at: "v1.11.2 release PR open 2026-11-30 (SVG icon sizing and stroke weight, #287 preview fixes, all #300; readme rewrite #298). Awaits merge and Dan's v1.11.2 tag."
+last_updated: "2026-11-30T05:00:00.000Z"
+last_activity: "2026-11-30 — v1.11.2 release prep."
 progress:
   total_phases: 3
   completed_phases: 0
@@ -23,6 +23,14 @@ v1.10.0 shipped to WordPress.org on 2026-10-27 (tag on `46bce57`). Dan chose
 phases and prep for his iPad, touch and VoiceOver passes. Plan:
 [milestones/v1.11-ROADMAP.md](milestones/v1.11-ROADMAP.md). #261 stays a
 separate prototype; #167/#168 stay watch-only.
+
+**Release prep — 1.11.2 (2026-11-30).** Patch release for SVG icon sizing
+by viewBox grid, a 0.5 stroke (heavier lines) on Bootstrap's 194 outline icons with
+upgrade-on-read for saved ones, and #287 parts 1 and 2 (7.2 Dashicon SVGs in
+Reset and the picker), all in #300, plus the wp.org readme rewrite (#298), the "white label" tag (#301) and
+dev-dependency bumps (#288, #289, #293, #294). Dan chose to ship before WP 7.2
+final (Dec 8) after the 7.2-RC3 smoke test passed. `.wp-env.json` stays on
+7.1.3 until #296 lands. #287 part 3 is for 1.12. Dan pushes the `v1.11.2` tag.
 
 **Release prep — 1.11.1 (2026-11-17).** Patch release for the iPad touch fixes
 (#279), clean item names without count badges (#284) and the WordPress 7.2
