@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Changesets for this plugin, via wp-release (pinned). Usage:
+#   bin/changeset add --bump patch --summary "What changed, for the changelog."
+#   bin/changeset add --empty            # a change that needs no release
+#   bin/changeset status --since origin/main
+#   bin/changeset version --dry-run      # then: bin/changeset version
+#   bin/changeset tag --dry-run          # after the release PR merges
+#
+# `version` bumps the plugin header, MAESTRO_VERSION, the readme Stable tag and
+# package.json, and adds the release to readme.txt's changelog and CHANGELOG.md.
+# It then runs bin/prep-release.sh with the new version, which also bumps the
+# editor build stamps and package-lock.json that wp-release doesn't know about.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+cmd="${1:?usage: bin/changeset add|status|version|tag [options]}"
+shift
+npx --yes @wpelevator/wp-release@0.22.0 changeset "$cmd" \
+	--project-name maestro-menu-editor --base-branch main \
+	--version-from wordpress-plugin \
+	--version-wordpress-plugin maestro-menu-editor.php \
+	--version-php-constant 'maestro-menu-editor.php#MAESTRO_VERSION' \
+	--version-wordpress-stable-tag readme.txt \
+	--version-package-json package.json \
+	--readme-changelog "$@"
+
+if [ "$cmd" = version ] && [[ " $* " != *" --dry-run "* ]]; then
+	version="$(sed -n "s/^define( 'MAESTRO_VERSION', '\([^']*\)' );$/\1/p" maestro-menu-editor.php)"
+	bash bin/prep-release.sh "$version" >/dev/null
+	# Match the readme's changelog layout: no blank line after a version line.
+	perl -0pi -e 's/(== Changelog ==\n)\n+(= \Q'"$version"'\E =)\n\n/$1\n$2\n/' readme.txt
+	echo "Synced build stamps and package-lock.json to $version."
+fi

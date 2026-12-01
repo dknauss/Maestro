@@ -207,6 +207,14 @@ in the editor, then use **Switch To** (admin bar) to view the menu as that user.
 >
 > The local [`playground/blueprint.json`](playground/blueprint.json) mounts the working tree instead.
 
+## Releasing
+
+Versions and changelog entries come from changesets ([wp-release](https://wpelevator.github.io/docs/js/wp-release/latest/changesets.html), pinned in `bin/changeset`). Pull requests don't edit the version, `readme.txt`'s changelog, or `CHANGELOG.md`.
+
+1. In each pull request, add a note: `bin/changeset add --bump patch --summary "**Fixed: what changed.** How it affects you."` Use `--bump minor` for new features, or `bin/changeset add --empty` when nothing ships. CI fails a pull request without one.
+2. To release, on a branch: `bin/changeset version --dry-run`, then `bin/changeset version`. This bumps the plugin header, `MAESTRO_VERSION`, the `readme.txt` Stable tag, [`package.json`](package.json) and its lock file, and the editor build stamps; adds the release to `readme.txt`'s changelog and `CHANGELOG.md`; and deletes the notes. Add an Upgrade Notice by hand if the release needs one, then open it as the release pull request.
+3. After the release pull request merges, `bin/changeset tag --push`. The tag runs `release.yml`, which builds the zip, publishes the GitHub Release, and calls `wp-deploy.yml`; the WordPress.org deploy waits for approval on the `wordpress-org` environment.
+
 ## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local setup, quality gates, and pull request expectations. For security reports, use the private process in [`SECURITY.md`](SECURITY.md); do not open public security issues.

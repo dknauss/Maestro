@@ -358,3 +358,22 @@ jobs:
       - name: Stop wp-env
         if: always()
         run: npm run env:stop
+
+  changeset:
+    name: Changeset
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      # Every pull request says what it releases, or adds an empty changeset.
+      - name: Require a changeset
+        run: bin/changeset status --since "origin/${{ github.base_ref }}"
