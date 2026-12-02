@@ -6,13 +6,13 @@ import * as path from 'path';
 /**
  * MAESTRO_CAPTURE-gated capture spec for the WordPress.org directory screenshots.
  *
- * Captures the v1.2 editor UI against the final post-Phase-11.2 icon-only toolbar:
- *   1. Editor active — toolbar + selected-item controls (full context)
- *   2. Icon picker open (full context)
- *   3. Per-role visibility selector — cropped to the bottom (menu + popover + toolbar)
- *   4. Renamed item + "Saved" state (full context; the status sits at the toolbar's end)
- *   5. Reordering a top-level menu GROUP — zoomed mid-drag (live sortable helper)
- *   6. Reordering a sub-ITEM in a submenu — zoomed mid-drag
+ * Captures the editor UI, one frame per shot (see the test.use() note below):
+ *   1. Editor active — toolbar + selected-item controls
+ *   2. Icon picker open
+ *   3. Visibility popover: roles, a person chip and a visibility group
+ *   4. Renamed item + "Saved" state (the status sits at the toolbar's end)
+ *   5. Reordering a top-level menu GROUP mid-drag (live sortable helper)
+ *   6. Reordering a sub-ITEM with the move controls
  *   7. Settings — menu width plus export/import, with a reviewed file's report
  *   8. Preview as — the Dashboard as an Editor sees it, under the preview banner
  *
@@ -64,7 +64,6 @@ async function dualShot(
 }
 
 async function enterEditorAndSelect( page: import( '@playwright/test' ).Page ) {
-	await page.setViewportSize( { width: 1440, height: 980 } );
 	await page.goto( '/wp-admin/index.php?maestro_edit=1' );
 	await expect( page.locator( '.maestro-toolbar' ) ).toBeVisible();
 	// Click the top-level row's OWN anchor, not the <li>. On the Dashboard the
@@ -87,8 +86,25 @@ test.describe( 'Directory screenshots — v1.2 editor UI (MAESTRO_CAPTURE-gated)
 		'Set MAESTRO_CAPTURE=1 (npm run screenshots) to regenerate the directory screenshots.'
 	);
 
+	// ONE frame for every shot. The directory lays screenshots out masonry-style,
+	// so a set that mixes sizes and crops (as the 1.11 set did: 1440x980 full
+	// frames beside 440x360 and 720x980 crops) reads as ragged. Every capture is
+	// the full viewport at the same zoom: 1200x750 CSS px (16:10) at 4/3 device
+	// scale, written as 1600x1000. The viewport is small enough that the menu
+	// and the Maestro toolbar stay legible, and wide enough that WordPress
+	// keeps its unfolded desktop menu. Do not add per-shot clips or
+	// setViewportSize calls: they bring the mismatch back.
+	test.use( { viewport: { width: 1200, height: 750 }, deviceScaleFactor: 4 / 3 } );
+
 	test.beforeAll( () => {
 		fs.mkdirSync( SCREENSHOTS_DIR, { recursive: true } );
+		// Hide the Welcome panel: its black hero dominated every frame and
+		// pulled the eye away from the menu, which is the subject.
+		wp( [ 'user', 'meta', 'update', 'admin', 'show_welcome_panel', '0' ] );
+		// Hide Events and News: offline or rate-limited, it photographs as
+		// "RSS Error" lines, which read as a broken site.
+		wp( [ 'user', 'meta', 'update', 'admin', 'metaboxhidden_dashboard',
+			'["dashboard_primary"]', '--format=json' ] );
 	} );
 
 	// Suppress the first-run guided tour so its (aria-modal, focus-trapping)
@@ -120,8 +136,8 @@ test.describe( 'Directory screenshots — v1.2 editor UI (MAESTRO_CAPTURE-gated)
 		await dualShot( page, 2 );
 	} );
 
-	// 3 — Visibility selector, cropped to the bottom area (menu + popover + toolbar).
-	test( 'screenshot 3 — visibility: role, person AND profile groups (cropped to menu + selector)', async ( { page } ) => {
+	// 3 — Visibility selector open (menu + popover + toolbar).
+	test( 'screenshot 3 — visibility: role, person AND profile groups', async ( { page } ) => {
 		// ROLE-02: the popover now carries FOUR groups — hide-by-role and
 		// hide-by-person, each in an "this item" and "its sub-items" variant.
 		// The person groups are captured POPULATED: an empty search box
@@ -167,13 +183,7 @@ test.describe( 'Directory screenshots — v1.2 editor UI (MAESTRO_CAPTURE-gated)
 			await profileBox.check();
 			await profileSaved;
 
-			const tb = ( await page.locator( '.maestro-toolbar' ).boundingBox() )!;
-			const pb = ( await pop.boundingBox() )!;
-			const top = Math.max( 0, Math.min( pb.y, tb.y ) - 30 );
-			const right = Math.min( 1440, Math.max( pb.x + pb.width + 30, 1000 ) );
-			await dualShot( page, 3, {
-				clip: { x: 0, y: top, width: right, height: 980 - top },
-			} );
+			await dualShot( page, 3 );
 		} finally {
 			// Always clean up, even if the capture throws — a leftover fixture
 			// user would otherwise surface in an unrelated spec's picker.
@@ -183,7 +193,7 @@ test.describe( 'Directory screenshots — v1.2 editor UI (MAESTRO_CAPTURE-gated)
 		}
 	} );
 
-	// 4 — Renamed item + "Saved", cropped to the left half (menu + toolbar).
+	// 4 — Renamed item + "Saved".
 	test( 'screenshot 4 — renamed item, "Saved"', async ( { page } ) => {
 		await enterEditorAndSelect( page );
 		const renameInput = page.locator( '.maestro-rename-input' );
@@ -204,9 +214,8 @@ test.describe( 'Directory screenshots — v1.2 editor UI (MAESTRO_CAPTURE-gated)
 		wp( [ 'option', 'delete', 'maestro_config' ] );
 	} );
 
-	// 5 — Reordering a top-level menu GROUP: zoomed mid-drag (live sortable helper).
-	test( 'screenshot 5 — reorder a top-level menu group (zoomed mid-drag)', async ( { page } ) => {
-		await page.setViewportSize( { width: 1440, height: 980 } );
+	// 5 — Reordering a top-level menu GROUP mid-drag (live sortable helper).
+	test( 'screenshot 5 — reorder a top-level menu group (mid-drag)', async ( { page } ) => {
 		await page.goto( '/wp-admin/index.php?maestro_edit=1' );
 		await expect( page.locator( '.maestro-toolbar' ) ).toBeVisible();
 
@@ -224,16 +233,13 @@ test.describe( 'Directory screenshots — v1.2 editor UI (MAESTRO_CAPTURE-gated)
 		await page.mouse.move( b.x + b.width / 2, b.y + b.height / 2 + 128, { steps: 18 } );
 		await expect( page.locator( '.ui-sortable-helper' ) ).toBeVisible( { timeout: 4000 } );
 
-		await dualShot( page, 5, {
-			clip: { x: 0, y: Math.max( 0, b.y - 70 ), width: 440, height: 360 },
-		} );
+		await dualShot( page, 5 );
 		await page.mouse.up();
 	} );
 
 	// 6 — Reordering a sub-ITEM with the ▲/▼ move controls (button-based, OS-independent —
 	// the alternative to drag, and the accessible/keyboard path).
 	test( 'screenshot 6 — reorder a submenu item with the move controls', async ( { page } ) => {
-		await page.setViewportSize( { width: 1440, height: 980 } );
 		await page.goto( '/wp-admin/index.php?maestro_edit=1' );
 		await expect( page.locator( '.maestro-toolbar' ) ).toBeVisible();
 
@@ -249,14 +255,12 @@ test.describe( 'Directory screenshots — v1.2 editor UI (MAESTRO_CAPTURE-gated)
 		await expect( moveDown ).toBeVisible();
 		await moveDown.hover();
 
-		// Left half: the selected sub-item (highlighted, top) + the toolbar ▲/▼ controls (bottom).
-		await dualShot( page, 6, { clip: { x: 0, y: 0, width: 720, height: 980 } } );
+		await dualShot( page, 6 );
 	} );
 
 	// 7 — Settings: menu width and export/import, after reviewing a file that
 	// names a menu item this site lacks. The review stops short of importing.
 	test( 'screenshot 7 — Settings with export/import and a reviewed file', async ( { page } ) => {
-		await page.setViewportSize( { width: 1440, height: 980 } );
 		await page.goto( '/wp-admin/index.php?maestro_edit=1' );
 		await page.locator( '.maestro-settings-btn' ).click();
 		const dialog = page.getByRole( 'dialog', { name: 'Settings', exact: true } );
@@ -280,7 +284,6 @@ test.describe( 'Directory screenshots — v1.2 editor UI (MAESTRO_CAPTURE-gated)
 
 	// 8 — Preview as: the Dashboard as an Editor sees it, under the read-only banner.
 	test( 'screenshot 8 — Preview as a role', async ( { page } ) => {
-		await page.setViewportSize( { width: 1440, height: 980 } );
 		await page.goto( '/wp-admin/index.php?maestro_edit=1' );
 		await page.locator( '.maestro-preview-toggle' ).click();
 		const select = page.getByRole( 'combobox', { name: 'Preview as' } );

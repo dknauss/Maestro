@@ -1,0 +1,54 @@
+name: Update WordPress.org assets
+
+# Pushes the directory-page assets (.wordpress-org/: banners, icons,
+# screenshots) and readme.txt from main to WordPress.org SVN WITHOUT a release.
+#
+# Why this exists: wp-deploy.yml only ships from a vX.Y.Z tag, and re-running it
+# for the current tag rebuilds that tag's tree, so it would push the tag's OLD
+# assets straight back. SVN's top-level assets/ dir sits outside trunk and tags,
+# so a screenshot or banner change needs no version bump; this workflow is that
+# path.
+#
+# Manual only (workflow_dispatch), behind the same `wordpress-org` approval
+# gate as a release. Code changes on main are never shipped from here:
+# IGNORE_OTHER_FILES copies only the assets and readme.txt.
+#
+# ⚠️ readme.txt goes too, to trunk AND to the Stable tag's folder (the action
+# does both, because the directory page reads the readme from the stable tag).
+# Before dispatching, check `git diff v<stable> main -- readme.txt`: anything
+# written there for an unreleased version would go live with it.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wporg-assets
+  cancel-in-progress: false
+
+jobs:
+  assets:
+    name: Push readme + assets to WordPress.org SVN
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment: wordpress-org
+    steps:
+      - uses: actions/checkout@v7
+
+      # Same staging as wp-deploy.yml: leave the source/ build scripts out of SVN.
+      - name: Stage WordPress.org assets
+        run: |
+          mkdir -p build/wporg-assets
+          rsync -a .wordpress-org/ build/wporg-assets/ \
+            --exclude '.DS_Store' \
+            --exclude 'source/'
+
+      - name: WordPress.org readme/asset update
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
+        env:
+          SVN_USERNAME: ${{ secrets.WP_ORG_SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.WP_ORG_SVN_PASSWORD }}
+          SLUG: maestro-menu-editor
+          ASSETS_DIR: build/wporg-assets
+          IGNORE_OTHER_FILES: true
