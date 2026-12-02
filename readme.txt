@@ -13,11 +13,11 @@ Edit the WordPress admin menu in place. Hide menu items by user role or person, 
 
 == Description ==
 
-Click **Edit Menu** in the admin bar, and your admin menu becomes the editor. Rename a cryptic plugin label, drag what you use every day to the top, give it a better icon, or hide it from the people who don't need it. There's no settings screen to learn, because the menu you're editing *is* the menu you're looking at.
+Install and activate Maestro, click **Edit Menu** in the admin bar, and your admin menu becomes editable. Rename a cryptic plugin label, drag a menu item you use every day to the top, give it a better icon, or hide it from the users who don't need it. There's no settings screen to get lost in, because the menu you're editing *is* the menu you're looking at.
 
-Every WordPress site collects menu clutter. A dozen plugins each claim a top-level slot, submenus sit in an order nobody chose, and clients log in to a dashboard full of tools that aren't theirs. Maestro puts it back in shape in a few minutes.
+Every WordPress site collects menu clutter. Many commercial plugins compete to claim a top-level slot, submenus sit in an order nobody chose, and clients log in to a dashboard full of noise and features they never use. Maestro lets you quickly make the admin menu neat and tidy for your users or clients.
 
-Maestro is unique for needing no settings page of its own. You make the interface changes you want directly on the menu elements you select. Don't waste time picking hex codes and adjusting mock layouts on a separate screen. Maestro doesn't slap its brand and non-standard design elements on your admin interface. It fits in naturally and natively as an intuitive part of your dashboard.
+Maestro has no settings page of its own — one of its unique features. You make the interface changes you want directly on the menu elements you select. Don't waste time picking hex codes and adjusting mock layouts on a separate screen with someone else's logo and design system. Maestro doesn't bring its brand or non-standard design elements into your admin interface. It fits in naturally and natively as an intuitive part of your dashboard.
 
 **Hiding by role is free, and so is everything else.** Hide items by user role, by person or with visibility groups, preview the menu as a role, and copy your menu to another site. Other menu editors restrict hiding by role to a paid version. Maestro has no Pro version and no upsell.
 
