@@ -9,7 +9,7 @@ Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Edit the WordPress admin menu right on the menu. Rename, reorder, re-icon, and hide items by role or person. No settings screen, no Pro upsell.
+Edit the WordPress admin menu in place. Hide menu items by user role or person, rename, reorder and change icons. All free, with no Pro version.
 
 == Description ==
 
