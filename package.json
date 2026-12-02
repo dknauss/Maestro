@@ -34,10 +34,11 @@
 	"overrides": {
 		"adm-zip": "^0.6.1",
 		"express": "^4.22.3",
-		"glob": "^14.0.3",
+		"glob": "^14.0.7",
 		"isomorphic-git": "^1.38.6",
 		"js-yaml": {
 			"argparse": "^2.0.1"
-		}
+		},
+		"ws": "^8.23.1"
 	}
 }
