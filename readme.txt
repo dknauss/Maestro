@@ -15,19 +15,27 @@ Edit the WordPress admin menu right on the menu. Rename, reorder, re-icon, and h
 
 Click **Edit Menu** in the admin bar, and your admin menu becomes the editor. Rename a cryptic plugin label, drag what you use every day to the top, give it a better icon, or hide it from the people who don't need it. There's no settings screen to learn, because the menu you're editing *is* the menu you're looking at.
 
-Every WordPress site collects menu clutter. A dozen plugins each claim a top-level slot, submenus sit in an order nobody chose, and clients log in to a dashboard full of tools that aren't theirs. Maestro puts it back in shape in a few minutes. It's built for agencies handing sites to clients, for multi-author sites, and for anyone with a plugin-heavy dashboard.
+Every WordPress site collects menu clutter. A dozen plugins each claim a top-level slot, submenus sit in an order nobody chose, and clients log in to a dashboard full of tools that aren't theirs. Maestro puts it back in shape in a few minutes.
 
-**Every feature is free.** Hide items by role, by person or with visibility groups, preview the menu as a role, and copy your menu to another site. It's all in the plugin you install here, with no Pro version and no upsell.
+**Hiding by role is free, and so is everything else.** Hide items by user role, by person or with visibility groups, preview the menu as a role, and copy your menu to another site. Other menu editors keep hiding by role for a paid version. Maestro has no Pro version and no upsell.
 
 **Try it before you install.** [Launch a live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-hosted.json) in WordPress Playground. It opens a throwaway site with Maestro already in edit mode and a test user for each role, so you can switch accounts and see per-role hiding in action.
 
+= Who it's for =
+
+Maestro is built first for agencies and freelancers who hand finished sites to clients.
+
+* **Agencies and freelancers.** Give each client a dashboard that shows only their own tools. Hide menu items by user role for free, so a client's Editors see Posts, Pages and Media while your team keeps the full menu. Rename plugin labels in the client's own words, preview the menu as their role before they log in, and copy the same setup to your next site with export and import.
+* **Multi-author sites and stores.** Authors, contributors and shop managers each get a menu that fits their job.
+* **Anyone with a plugin-heavy dashboard.** Put what you use every day at the top, and hide the rest.
+
 = Features =
 
+* **Hide items by role, for free.** Hide menu items from any user role, from one named person, or from a visibility group, like "Client staff." Custom roles from plugins such as [User Role Editor](https://wordpress.org/plugins/user-role-editor/) and [Members](https://wordpress.org/plugins/members/) show up automatically.
+* **Preview as a role** to see exactly what an Editor sees before they do.
 * **Rename anything.** Click a label and type. "WPForms" can become "Contact forms."
 * **Reorder by dragging,** or with the keyboard.
 * **Group the menu with separators.** Add, move or remove them.
-* **Give everyone a cleaner menu.** Hide items by role, from one named person, or from a visibility group, like "Client staff." Custom roles from plugins such as [User Role Editor](https://wordpress.org/plugins/user-role-editor/) and [Members](https://wordpress.org/plugins/members/) show up automatically.
-* **Preview as a role** to see exactly what an Editor sees before they do.
 * **Swap icons** from 700+ searchable Dashicons and Bootstrap Icons, plus WordPress's own icon library on 7.1 and later. All three icon sets follow your admin colour scheme.
 * **Widen the menu** so long labels fit on one line.
 * **Copy your menu to another site** with export and import, and review the file before anything changes.
