@@ -21,13 +21,13 @@ Maestro has no settings page of its own — one of its unique features. You make
 
 **Hiding menu items by user role is a free feature, and so is everything else Maestro does.** Other menu editors restrict hiding by role to a paid version. Maestro has no Pro version and no upsells.
 
-Use Maestro to hide items from all users in one or more roles, target specific individuals, or create visibility groups. Preview how the admin menu appears to any role, and when you have it to your liking, export the configuration. You can import your preferred menu visibility rules to other sites so you never have to repeat the manual steps again.
+Preview how the admin menu appears to any role, and when you have it to your liking, export the configuration. You can import your preferred menu visibility rules to other sites so you never have to repeat the manual steps again.
 
 **Try Maestro before you install it.** [Launch a live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-hosted.json) in WordPress Playground. This link opens a throwaway site with Maestro already in edit mode and a test user for each role, so you can switch accounts and see per-role hiding in action.
 
 = Who it's for =
 
-Maestro is built first for agencies and freelancers who want to hand off finished sites to clients with a clean, custom, intuitive admin interface that only shows users what they need for their role. Ease the cognitive burden of complex navigation structures with Maestro.
+Maestro is built first for agencies and freelancers who want to hand off finished sites to clients with a clean, custom, intuitive admin interface that shows users only what they need for their role. Ease the cognitive burden of complex navigation structures with Maestro.
 
 * **Agencies and freelancers.** Maestro is the essential ingredient in a white label dashboard — a customized admin menu. Deliberately, there's no Maestro branding to diminish the client experience with noise and clutter. Give each client a dashboard that shows only their own tools, tailored to their user roles and workflows. Hide menu items by role for free, so a client's Editors see Posts, Pages and Media while your team and Admins keep the full menu. Rename plugin labels in words the end users will understand, preview and verify the custom menu experience before rolling it out, and copy the same setup to your next site with a simple export and import dialog.
 * **Multi-author sites and stores.** Authors, contributors and shop managers each get a menu that suits their role and workflow.
@@ -44,7 +44,7 @@ Maestro is built first for agencies and freelancers who want to hand off finishe
 * **Widen the menu** so long labels fit on one line.
 * **Copy your menu to another site** with export and import, and review the file before anything changes.
 * **Undo anything.** Reset one item, or the whole menu, at any time.
-* Maestro **works well even on small mobile devices.**
+* **Edit on the go.** Maestro works well even on small mobile devices.
 
 Only administrators can edit the menu, and one configuration applies to the whole site. Hiding is the exception: it lets each role, person or group see a different menu.
 
