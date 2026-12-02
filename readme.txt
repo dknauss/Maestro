@@ -17,6 +17,8 @@ Click **Edit Menu** in the admin bar, and your admin menu becomes the editor. Re
 
 Every WordPress site collects menu clutter. A dozen plugins each claim a top-level slot, submenus sit in an order nobody chose, and clients log in to a dashboard full of tools that aren't theirs. Maestro puts it back in shape in a few minutes.
 
+Maestro is unique for having no settings page and being very simple quick and light. Don't waste time picking hex codes and all that shit. Maestro doesn't slap its brand and non-stand UI on you and your clients. It fits naturally and natively in the admin UI
+
 **Hiding by role is free, and so is everything else.** Hide items by user role, by person or with visibility groups, preview the menu as a role, and copy your menu to another site. Other menu editors restrict hiding by role to a paid version. Maestro has no Pro version and no upsell.
 
 **Try it before you install.** [Launch a live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-hosted.json) in WordPress Playground. It opens a throwaway site with Maestro already in edit mode and a test user for each role, so you can switch accounts and see per-role hiding in action.
@@ -28,12 +30,6 @@ Maestro is built first for agencies and freelancers who hand finished sites to c
 * **Agencies and freelancers.** Give each client a dashboard that shows only their own tools. Hide menu items by user role for free, so a client's Editors see Posts, Pages and Media while your team keeps the full menu. Rename plugin labels in the client's own words, preview the menu as their role before they log in, and copy the same setup to your next site with export and import.
 * **Multi-author sites and stores.** Authors, contributors and shop managers each get a menu that fits their job.
 * **Anyone with a plugin-heavy dashboard.** Put what you use every day at the top, and hide the rest.
-
-= No settings page, no new look to learn =
-
-Maestro has no settings page of its own. You don't pick hex codes, build a palette or work through tabs of options before anything happens. Click **Edit Menu**, make the change on the menu itself, and it saves. Most menus are tidy in a few minutes.
-
-It also stays out of the way. Maestro doesn't put its own branding or a non-standard interface in front of you or your clients. Its controls use WordPress's own buttons, icons and admin colour scheme, so the editor feels like part of the dashboard, and the menu your clients see still looks like WordPress.
 
 = Features =
 
