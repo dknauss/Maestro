@@ -1,5 +1,5 @@
 === Maestro: The Inline Admin Menu Editor ===
-Contributors: dpknauss
+Contributors: dpknauss, newlocalmedia
 Donate link: https://github.com/sponsors/dknauss
 Tags: admin menu, menu editor, hide menu items, user roles, white label
 Requires at least: 6.4

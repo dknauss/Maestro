@@ -35,12 +35,12 @@ msgstr ""
 
 #. Author of the plugin
 #: maestro-menu-editor.php
-msgid "Dan Knauss"
-msgstr "Dan Knauss"
+msgid "New Local Media"
+msgstr "New Local Media"
 
 #. Author URI of the plugin
 #: maestro-menu-editor.php
-msgid "https://dan.knauss.ca/"
+msgid "https://newlocalmedia.com/"
 msgstr ""
 
 #: includes/class-admin-bar.php:51 includes/class-admin-bar.php:56
