@@ -29,6 +29,12 @@ Maestro is built first for agencies and freelancers who hand finished sites to c
 * **Multi-author sites and stores.** Authors, contributors and shop managers each get a menu that fits their job.
 * **Anyone with a plugin-heavy dashboard.** Put what you use every day at the top, and hide the rest.
 
+= No settings page, no new look to learn =
+
+Maestro has no settings page of its own. You don't pick hex codes, build a palette or work through tabs of options before anything happens. Click **Edit Menu**, make the change on the menu itself, and it saves. Most menus are tidy in a few minutes.
+
+It also stays out of the way. Maestro doesn't put its own branding or a non-standard interface in front of you or your clients. Its controls use WordPress's own buttons, icons and admin colour scheme, so the editor feels like part of the dashboard, and the menu your clients see still looks like WordPress.
+
 = Features =
 
 * **Hide items by role, for free.** Hide menu items from any user role, from one named person, or from a visibility group, like "Client staff." Custom roles from plugins such as [User Role Editor](https://wordpress.org/plugins/user-role-editor/) and [Members](https://wordpress.org/plugins/members/) show up automatically.
