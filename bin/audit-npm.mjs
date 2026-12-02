@@ -27,7 +27,16 @@
  *   (minimatch < 11.0.1), via @wordpress/env > rimraf 5 > glob 10: closed
  *   2026-11-02 by overriding glob to ^14.0.3, which brings minimatch 11.
  *   rimraf 5 only imports glob() and globSync(), which glob 14 keeps. Drop
- *   the override once @wordpress/env moves past rimraf 5.
+ *   the override once @wordpress/env moves past rimraf 5. Raised to ^14.0.7
+ *   on 2026-12-02 for GHSA-qxr8-q827-836c (glob 13.0.5-14.0.5) and the
+ *   minimatch 11.0.10 fixes (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4,
+ *   GHSA-hqmv-qgp3-jx75).
+ * - GHSA-37g9-w4hg-h9qr (ws 8.0.0-8.22.2), via @wordpress/env >
+ *   @wp-playground/cli > @php-wasm/node and @php-wasm/xdebug-bridge, which
+ *   pin ws 8.21.0 exactly: closed 2026-12-02 by overriding ws to ^8.23.1,
+ *   a same-major patch line. Drop the override once @php-wasm moves past
+ *   8.22.2. The same day, a lockfile refresh closed GHSA-ghv9-86vm-4v8m
+ *   (cross-spawn) and GHSA-7cfw-w2rf-f3jc (fast-xml-parser) with no override.
  * - GHSA-cw2g-2vwq-88w6, GHSA-96wc-2m84-2cj7 and GHSA-9qw7-j9xw-fv9c
  *   (isomorphic-git <= 1.38.5), via @wordpress/env > @wp-playground/cli >
  *   @wp-playground/storage, which pins 1.37.6: closed 2026-11-09 by overriding
