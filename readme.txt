@@ -9,26 +9,36 @@ Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Edit the WordPress admin menu right on the menu. Rename, reorder, re-icon, and hide items by role or person. No settings screen, no Pro upsell.
+Edit the WordPress admin menu in place. Hide menu items by user role or person, rename, reorder and change icons. All free, with no Pro version.
 
 == Description ==
 
 Click **Edit Menu** in the admin bar, and your admin menu becomes the editor. Rename a cryptic plugin label, drag what you use every day to the top, give it a better icon, or hide it from the people who don't need it. There's no settings screen to learn, because the menu you're editing *is* the menu you're looking at.
 
-Every WordPress site collects menu clutter. A dozen plugins each claim a top-level slot, submenus sit in an order nobody chose, and clients log in to a dashboard full of tools that aren't theirs. Maestro puts it back in shape in a few minutes. It's built for agencies handing sites to clients, for multi-author sites, and for anyone with a plugin-heavy dashboard.
+Every WordPress site collects menu clutter. A dozen plugins each claim a top-level slot, submenus sit in an order nobody chose, and clients log in to a dashboard full of tools that aren't theirs. Maestro puts it back in shape in a few minutes.
 
-**Every feature is free.** Hide items by role, by person or with visibility groups, preview the menu as a role, and copy your menu to another site. It's all in the plugin you install here, with no Pro version and no upsell.
+Maestro is unique for needing no settings page of its own. You make the interface changes you want directly on the menu elements you select. Don't waste time picking hex codes and adjusting mock layouts on a separate screen. Maestro doesn't slap its brand and non-standard design elements on your admin interface. It fits in naturally and natively as an intuitive part of your dashboard.
+
+**Hiding by role is free, and so is everything else.** Hide items by user role, by person or with visibility groups, preview the menu as a role, and copy your menu to another site. Other menu editors restrict hiding by role to a paid version. Maestro has no Pro version and no upsell.
 
 **Try it before you install.** [Launch a live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-hosted.json) in WordPress Playground. It opens a throwaway site with Maestro already in edit mode and a test user for each role, so you can switch accounts and see per-role hiding in action.
 
+= Who it's for =
+
+Maestro is built first for agencies and freelancers who hand finished sites to clients.
+
+* **Agencies and freelancers.** Give each client a dashboard that shows only their own tools. Hide menu items by user role for free, so a client's Editors see Posts, Pages and Media while your team keeps the full menu. Rename plugin labels in the client's own words, preview the menu as their role before they log in, and copy the same setup to your next site with export and import. It's the essential ingredient in a white label dashboard — a customized admin menu. Deliberately, there's no Maestro branding to diminish the client experience with noise and clutter.
+* **Multi-author sites and stores.** Authors, contributors and shop managers each get a menu that fits their job.
+* **Anyone with a plugin-heavy dashboard.** Put what you use every day at the top, and hide the rest.
+
 = Features =
 
+* **Hide items by role, for free.** Hide menu items from any user role, from one named person, or from a visibility group, like "Client staff." Custom roles from plugins such as [User Role Editor](https://wordpress.org/plugins/user-role-editor/) and [Members](https://wordpress.org/plugins/members/) show up automatically.
+* **Preview as a role** to see exactly what an Editor sees before they do.
 * **Rename anything.** Click a label and type. "WPForms" can become "Contact forms."
 * **Reorder by dragging,** or with the keyboard.
 * **Group the menu with separators.** Add, move or remove them.
-* **Give everyone a cleaner menu.** Hide items by role, from one named person, or from a visibility group, like "Client staff." Custom roles from plugins such as [User Role Editor](https://wordpress.org/plugins/user-role-editor/) and [Members](https://wordpress.org/plugins/members/) show up automatically.
-* **Preview as a role** to see exactly what an Editor sees before they do.
-* **Swap icons** from 700+ searchable Dashicons and Bootstrap Icons, plus WordPress's own icon library on 7.1 and later. All three icon sets follow your admin colour scheme.
+* **Swap icons** from 700+ searchable Dashicons and Bootstrap Icons, plus WordPress's own icon library on 7.1 and later. All three icon sets follow your admin color scheme.
 * **Widen the menu** so long labels fit on one line.
 * **Copy your menu to another site** with export and import, and review the file before anything changes.
 * **Undo anything.** Reset one item, or the whole menu, at any time.
@@ -51,7 +61,7 @@ Full method and numbers: [config size vs. page-load cost](https://github.com/new
 
 = Accessible, and ready in six languages =
 
-You can do everything with the keyboard: select with `Enter` or `Space`, reorder with `Alt`+`Arrow`, and hear every move and save announced by your screen reader. Changed items are marked with more than colour alone.
+You can do everything with the keyboard: select with `Enter` or `Space`, reorder with `Alt`+`Arrow`, and hear every move and save announced by your screen reader. Changed items are marked with more than color alone.
 
 Maestro ships with Spanish, German, Japanese, French, Brazilian Portuguese and Italian translations. WordPress.org language packs override and extend them, and reviews from native speakers are welcome.
 
@@ -108,6 +118,14 @@ A group is not a role and not a permission. WordPress never sees it, and it gran
 
 Groups are made and edited by people who can list users (administrators, by default). Anyone else using the editor does not see them, and their saves leave groups alone. On a multisite network, network super admins are exempt from group hides, as they are from person-targeted hides.
 
+= How is Maestro different from Admin Menu Editor? =
+
+[Admin Menu Editor](https://wordpress.org/plugins/admin-menu-editor/) is the long-established choice, and it does more. It can add custom menu items, move an item into a different submenu and change the capability a menu requires, all from its own screen under **Settings → Menu Editor**.
+
+Maestro does less, on purpose. You edit on the menu itself, with no separate screen to learn. Hiding items by role, by person or by visibility group is free, and so are preview as a role and export and import. Admin Menu Editor lists per-role menu permissions and menu export as Pro features (as of December 2026).
+
+Choose Admin Menu Editor if you need custom menu items or real permission changes. Choose Maestro if you want a quick, native way to tidy the menu and show each role only what it needs.
+
 = Can I use it alongside Admin Menu Editor? =
 
 It will run, but the two will fight. Admin Menu Editor rebuilds the menu from its own saved settings, so its order, names, icons, and hidden items can override the changes you make in Maestro, and the reverse. Use one menu editor at a time. While Admin Menu Editor is active, Maestro shows a warning in edit mode.
@@ -156,7 +174,7 @@ Not yet (see **Known limits** below). Top-level items reorder among top-level it
 
 == Credits ==
 
-Bundled [Bootstrap Icons](https://icons.getbootstrap.com/) are © The Bootstrap Authors, licensed under the MIT License. They are recoloured to WordPress menu grey and stored as data-URIs in `assets/icons-bootstrap.json`; see `bin/generate-bootstrap-icons.mjs`.
+Bundled [Bootstrap Icons](https://icons.getbootstrap.com/) are © The Bootstrap Authors, licensed under the MIT License. They are recolored to WordPress menu gray and stored as data-URIs in `assets/icons-bootstrap.json`; see `bin/generate-bootstrap-icons.mjs`.
 
 == Support This Plugin ==
 
@@ -176,15 +194,15 @@ If Maestro saves you time or brings you or your clients the joy of a tidy admin 
 * Tested up to WordPress 7.2.
 
 = 1.11.0 =
-* **New: WordPress icons.** On WordPress 7.1 and later, the icon picker has a third tab, **WordPress**, with every icon in WordPress's own icon library, plus any icons another plugin adds to it. Icons from another plugin name their source in the tooltip. A chosen icon follows the menu colours like the others, and keeps showing if the plugin that added it is removed. The tab loads the first time you open it. Below 7.1 the picker is unchanged.
-* **Improved: separators.** Selecting a separator now puts focus on its move-up button, not on **Remove separator**, so pressing Enter twice can no longer remove one by accident. A move that would put two separators together, or a separator at the end of the menu, is refused with the reason, because WordPress would hide the separator there. Removing a separator also removes any hidden twin in the same place, so nothing reappears. The separator line is now visible on light colour schemes, and the add and remove separator buttons show only their icons at every width, keeping their names for screen readers and as tooltips.
+* **New: WordPress icons.** On WordPress 7.1 and later, the icon picker has a third tab, **WordPress**, with every icon in WordPress's own icon library, plus any icons another plugin adds to it. Icons from another plugin name their source in the tooltip. A chosen icon follows the menu colors like the others, and keeps showing if the plugin that added it is removed. The tab loads the first time you open it. Below 7.1 the picker is unchanged.
+* **Improved: separators.** Selecting a separator now puts focus on its move-up button, not on **Remove separator**, so pressing Enter twice can no longer remove one by accident. A move that would put two separators together, or a separator at the end of the menu, is refused with the reason, because WordPress would hide the separator there. Removing a separator also removes any hidden twin in the same place, so nothing reappears. The separator line is now visible on light color schemes, and the add and remove separator buttons show only their icons at every width, keeping their names for screen readers and as tooltips.
 * **New: a notice when the browser has old editor files.** If the browser is still running the menu editor's files from an earlier Maestro version, Edit Menu says so and offers **Reload**, which fetches the current files and reloads the page. This mostly happens on sites where something removes the `?ver=` from plugin files in the admin, which stops browsers noticing an update.
 * **Improved: save feedback.** After "Saved" fades, a small muted check stays in the editing toolbar, with the tooltip "All changes saved", until your next change. Screen readers now hear each save once instead of twice.
 
 = 1.10.0 =
 * **New: copy a menu configuration to another site.** In Edit Menu, open **Settings** and use **Export/import**. Export downloads a JSON file of names, icons, role rules, ordering, separators and menu width. Rules for individual people and visibility groups are never exported. On the destination, **Review file** lists anything that cannot be applied before **Import configuration** changes anything; the destination's own people rules and visibility groups are kept. Long reports can be downloaded in full. Settings, and so export/import, is available on screens 961px and wider. Hiding stays cosmetic.
-* **Improved: the icon picker.** Dashicons and Bootstrap Icons now show in square cells in one colour. The Bootstrap set grows from 87 to 437 icons, grouped and searchable by admin topic, and loads the first time you open its tab. The picker opens on the tab of the item's current icon. Icons you already chose are unchanged.
-* **Fixed: SVG menu icons now follow the menu colour.** A Bootstrap or other SVG icon set from Maestro takes the menu's idle, hover and current colours in every admin colour scheme, like a Dashicon (#172).
+* **Improved: the icon picker.** Dashicons and Bootstrap Icons now show in square cells in one color. The Bootstrap set grows from 87 to 437 icons, grouped and searchable by admin topic, and loads the first time you open its tab. The picker opens on the tab of the item's current icon. Icons you already chose are unchanged.
+* **Fixed: SVG menu icons now follow the menu color.** A Bootstrap or other SVG icon set from Maestro takes the menu's idle, hover and current colors in every admin color scheme, like a Dashicon (#172).
 * **Fixed: in right-to-left languages, a dialog's close button no longer covers its title.**
 
 = 1.9.0 =
@@ -202,7 +220,7 @@ If Maestro saves you time or brings you or your clients the joy of a tidy admin 
 * **Fixed: deleting an empty visibility group said its people would see items again.** The confirmation now gives the real counts, such as "It hides 0 items from 0 people", and no longer promises that items reappear when another rule still hides them.
 * **Fixed: on a phone, choosing another toolbar tool left the first dialog open.** The new tool's dialog now replaces it, and only the open tool is highlighted.
 * **Changed: Preview as has its own icon,** a screen with an eye, so it no longer looks like the Visibility button.
-* **Improved: dialogs that save as you go** (Visibility groups, Menu settings and the help tour) have a close button in their header, and save messages float above the editing toolbar instead of covering it. Toolbar hover colours follow your admin colour scheme.
+* **Improved: dialogs that save as you go** (Visibility groups, Menu settings and the help tour) have a close button in their header, and save messages float above the editing toolbar instead of covering it. Toolbar hover colors follow your admin color scheme.
 * **Improved: a save error that stays on screen can be dismissed** with the × beside it. That only hides the message: the save still counts as failed, Preview still waits for a good save, and the message comes back with the next save attempt.
 * **Improved: the Visibility popover and the Visibility groups dialog scroll inside themselves** on a short screen instead of running off it.
 * **Fixed: on a phone, the help tour jumped from its second tip to its last.** Tapping Next closed WordPress's phone menu, which took the editing toolbar with it, so the tour had nothing left to point at. Every tip now shows, and the count leaves out only the width handle and Menu settings, which phones do not have.
@@ -229,7 +247,7 @@ If Maestro saves you time or brings you or your clients the joy of a tidy admin 
 * **Fixed: the editing toolbar covered a widened admin menu.** When another plugin makes the menu wider than WordPress's 160px, the toolbar now starts where the menu ends.
 * **Fixed: submenus did not line up in edit mode.** Edit mode shows every submenu at once. All but the current one sat slightly indented, and on a widened menu each stuck out past the menu's right edge, leaving a jagged edge. They now line up with the menu.
 * **Fixed on multisite: the network admin menu could pick up a site's menu order, and editing there could overwrite that site's settings.** Maestro now stays out of the network admin and user admin screens. It never offers edit mode there and never changes the order of those menus.
-* **Accessibility: focused toolbar buttons stay readable.** Since WordPress 7.1, a focused button in the editing toolbar turned a dark blue that was hard to read on the dark toolbar. It now keeps its normal colour, and the focus ring shows which button has focus.
+* **Accessibility: focused toolbar buttons stay readable.** Since WordPress 7.1, a focused button in the editing toolbar turned a dark blue that was hard to read on the dark toolbar. It now keeps its normal color, and the focus ring shows which button has focus.
 
 = 1.5.4 =
 * **Fixed: moving Google Site Kit in the menu did nothing.** Site Kit moves its menu item back under Dashboard on every page load. It did this after Maestro applied your order, so your move never showed. Maestro now applies your saved order last. Items you have not moved keep the order other plugins give them.
@@ -250,7 +268,7 @@ If Maestro saves you time or brings you or your clients the joy of a tidy admin 
 * **Fixed: the edit-mode toolbar no longer shifts while a change saves.** The save status now sits in a reserved slot, so the rename field stays where it is instead of sliding sideways every time a save cycles through "Saving…" and "Saved".
 * **Accessibility: a locked sub-item role is now reachable, and says why it is locked.** When a role is already hidden at the parent level, that role's checkbox under "Hide its sub-items from:" is shown as locked. It was previously skipped by keyboard and screen-reader navigation entirely — so the explanation was written for assistive technology but could never actually be heard. It is now reachable and announces its reason. The value still cannot be changed.
 * **Accessibility: dismissing the visibility popover by clicking outside it now returns focus** to the button that opened it, matching what pressing Escape already did. Previously focus fell to the top of the page and a keyboard user had to tab back.
-* The focus outline on edit-mode toolbar buttons is lighter, giving a clearer ring against dark admin colour schemes.
+* The focus outline on edit-mode toolbar buttons is lighter, giving a clearer ring against dark admin color schemes.
 * **Fixed: an override could look applied in the editor when it was not being applied.** On a site where two menu rows resolve to the same address — the same screen registered twice with different version or tracking parameters — the visibility popover could show roles as checked while the menu itself ignored the rule, and saving from that state could store what the popover showed. The editor now applies nothing for an ambiguous row, exactly as rendering the menu already did.
 * Internal: a stored override key carrying an HTML-encoded `>` is now classified consistently as a top-level or a sub-item key.
 
@@ -277,11 +295,11 @@ If Maestro saves you time or brings you or your clients the joy of a tidy admin 
 * Fixed: a very long menu name written in a multibyte script (Japanese, Chinese, emoji) is now shortened on a character boundary instead of being cut mid-character.
 
 = 1.3.1 =
-* Editor restyle: the edit-mode toolbar and controls now look native to wp-admin — quiet, borderless icon buttons replacing the coloured-outline toolbar introduced in 1.2.0. Colour is now reserved for errors and the destructive "Reset All".
+* Editor restyle: the edit-mode toolbar and controls now look native to wp-admin — quiet, borderless icon buttons replacing the colored-outline toolbar introduced in 1.2.0. Color is now reserved for errors and the destructive "Reset All".
 * Exit is a single control: the admin-bar "Exit Menu Editor" toggle (the duplicate Exit button in the bottom toolbar is gone). Clicking it saves any pending change before leaving edit mode.
 * Quieter save status — a muted "Saved" confirmation, with red shown only when a save fails.
 * The controls panel, the icon/visibility popovers, and the first-run tour adopt core wp-admin styling; the first-run banner's text and button are now vertically centered.
-* Accessibility: improved contrast for the "Reset All", "Save failed", and "Saved" indicators on dark admin colour schemes (e.g. Midnight).
+* Accessibility: improved contrast for the "Reset All", "Save failed", and "Saved" indicators on dark admin color schemes (e.g. Midnight).
 
 = 1.3.0 =
 * Saved overrides now keep applying even when your site moves to a new host, when a plugin updates and changes a version number in its menu URL, when UTM tracking parameters drift on external-tool links, and when a taxonomy slug is stored with `&amp;` encoding instead of `&` (or vice versa) — no manual re-save needed.
@@ -290,7 +308,7 @@ If Maestro saves you time or brings you or your clients the joy of a tidy admin 
 * Fix: while editing, the menu's group separators no longer show as a stray dark band between sections (most noticeable above the Posts group); they collapse so items sit flush. The normal menu is unchanged.
 
 = 1.2.0 =
-* Redesigned edit-mode toolbar: every control is now a compact icon button in one consistent system, with colour signalling meaning — green for editing/saved, amber for unsaved changes, red for Reset All. Fully accessible: each control keeps its name for screen readers and shows a tooltip on hover.
+* Redesigned edit-mode toolbar: every control is now a compact icon button in one consistent system, with color signalling meaning — green for editing/saved, amber for unsaved changes, red for Reset All. Fully accessible: each control keeps its name for screen readers and shows a tooltip on hover.
 * Mobile: the editor is reachable on phones now — the admin-bar "Edit Menu" toggle stays visible at small screen widths (it was hidden before), and the toolbar and controls are sized for touch.
 * "Edit Mode" indicator: a persistent, glanceable cue that you're editing, plus a one-time first-run hint highlighting the menu.
 * Rename: the field shows a placeholder label, and the transient "Saved" confirmation now clears itself after a moment so the toolbar stays quiet.
@@ -305,10 +323,10 @@ If Maestro saves you time or brings you or your clients the joy of a tidy admin 
 = 1.1.0 =
 * Keyboard reordering: select a menu item, then press `Alt+ArrowUp` / `Alt+ArrowDown` to move it. Each move is announced to screen readers (politely for success, assertively when already at the boundary). No mouse required.
 * Modified indicator: changed items show a non-color glyph (•) with screen-reader text "(modified)" in edit mode. The indicator refreshes live on every rename, icon change, visibility change, and reset.
-* Discoverable per-item reset: the **Reset this item** button in the controls panel is now keyboard-reachable (Tab + Enter/Space) and is visually emphasised whenever the selected item has unsaved overrides.
+* Discoverable per-item reset: the **Reset this item** button in the controls panel is now keyboard-reachable (Tab + Enter/Space) and is visually emphasized whenever the selected item has unsaved overrides.
 * Solid bundled icons: the Bootstrap Icons set now uses solid (`*-fill`) variants, so it mixes naturally with WordPress's dashicons in the picker.
 * Edit-mode polish: clearer toolbar grouping, a more scannable icon grid, and a dismissible first-run hint.
-* Native save status: the saving / saved / error states now use WordPress dashicons (a spinner, a check, a warning) instead of emoji glyphs that some platforms recoloured or dropped; the idle state shows no icon.
+* Native save status: the saving / saved / error states now use WordPress dashicons (a spinner, a check, a warning) instead of emoji glyphs that some platforms recolored or dropped; the idle state shows no icon.
 * Fixes: the saved status no longer renders a double check mark; the rename field no longer shifts as the title length changes; toolbar controls wrap instead of overlapping on narrow screens.
 * Listing: rewritten description and FAQ, plus a "Try it first" link to a live WordPress Playground demo.
 
@@ -329,7 +347,7 @@ Fixes icon previews with WordPress 7.2's SVG menu icons, count badges in item na
 Adds a WordPress icon tab on WordPress 7.1 and later, safer separator editing, a notice when the browser runs old editor files, and a lasting saved check. Hiding stays cosmetic.
 
 = 1.10.0 =
-Adds export/import, to copy a menu configuration to another site from Settings on desktop. Expands the Bootstrap icon set to 437 icons and makes SVG menu icons follow the admin colour scheme. Hiding stays cosmetic.
+Adds export/import, to copy a menu configuration to another site from Settings on desktop. Expands the Bootstrap icon set to 437 icons and makes SVG menu icons follow the admin color scheme. Hiding stays cosmetic.
 
 = 1.9.0 =
 Adds preview as a role, an "All other roles" checkbox in every role list, and visibility groups for hiding items from a named group of people. Improves editing on phones and tablets. Fixes per-user hide data reaching menu editors who cannot list users. Cosmetic only: no access changed.
@@ -362,7 +380,7 @@ Fixes editing a top-level item also changing a submenu item that shares its slug
 Hide a parent's sub-items from chosen roles while the parent stays visible. Renames now keep count bubbles and badges. Editing a submenu that shares its slug with its parent no longer changes the parent too. Existing overrides keep working; no config changes needed.
 
 = 1.3.1 =
-Editor visual refresh: the edit-mode toolbar and controls now match wp-admin's native look (the 1.2.0 coloured-outline system is retired), exit is consolidated onto the admin-bar "Exit Menu Editor" toggle, and dark-scheme contrast is improved. No config changes required.
+Editor visual refresh: the edit-mode toolbar and controls now match wp-admin's native look (the 1.2.0 colored-outline system is retired), exit is consolidated onto the admin-bar "Exit Menu Editor" toggle, and dark-scheme contrast is improved. No config changes required.
 
 = 1.3.0 =
 Reliability fix: your saved menu overrides keep applying after a site moves hosts, a plugin update changes a menu URL's version number, tracking parameters drift, or a slug's `&` is stored as `&amp;`. Adds a first-run guided tour for the editor (replay it with the toolbar "?"). No configuration changes required.
