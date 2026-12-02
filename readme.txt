@@ -27,7 +27,7 @@ Maestro is unique for needing no settings page of its own. You make the interfac
 
 Maestro is built first for agencies and freelancers who hand finished sites to clients.
 
-* **Agencies and freelancers.** Give each client a dashboard that shows only their own tools. Hide menu items by user role for free, so a client's Editors see Posts, Pages and Media while your team keeps the full menu. Rename plugin labels in the client's own words, preview the menu as their role before they log in, and copy the same setup to your next site with export and import.
+* **Agencies and freelancers.** Give each client a dashboard that shows only their own tools. Hide menu items by user role for free, so a client's Editors see Posts, Pages and Media while your team keeps the full menu. Rename plugin labels in the client's own words, preview the menu as their role before they log in, and copy the same setup to your next site with export and import. It's the menu part of a white label dashboard, with no Maestro branding for clients to see.
 * **Multi-author sites and stores.** Authors, contributors and shop managers each get a menu that fits their job.
 * **Anyone with a plugin-heavy dashboard.** Put what you use every day at the top, and hide the rest.
 
