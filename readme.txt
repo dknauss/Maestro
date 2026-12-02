@@ -17,7 +17,7 @@ Click **Edit Menu** in the admin bar, and your admin menu becomes the editor. Re
 
 Every WordPress site collects menu clutter. A dozen plugins each claim a top-level slot, submenus sit in an order nobody chose, and clients log in to a dashboard full of tools that aren't theirs. Maestro puts it back in shape in a few minutes.
 
-Maestro is unique for having no settings page of its own and being very simple quick and light. Don't waste time picking hex codes and all that nonsense. Maestro doesn't slap its brand and non-stand UI on you and your clients. It fits naturally and natively in the admin UI
+Maestro is unique for having no settings page of its own and being very simple quick and light. Don't waste time picking hex codes and all that nonsense. Maestro doesn't slap its brand and non-standard UI on you and your clients. It fits naturally and natively in the admin UI.
 
 **Hiding by role is free, and so is everything else.** Hide items by user role, by person or with visibility groups, preview the menu as a role, and copy your menu to another site. Other menu editors restrict hiding by role to a paid version. Maestro has no Pro version and no upsell.
 
