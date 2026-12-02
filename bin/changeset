@@ -8,6 +8,9 @@
 #
 # `version` bumps the plugin header, MAESTRO_VERSION, the readme Stable tag and
 # package.json, and adds the release to readme.txt's changelog and CHANGELOG.md.
+# readme.txt then keeps only the latest releases (bin/trim-readme-changelog.mjs),
+# because WordPress.org truncates a section past 5,000 words; CHANGELOG.md keeps
+# the full history.
 # It then runs bin/prep-release.sh with the new version, which also bumps the
 # editor build stamps and package-lock.json that wp-release doesn't know about.
 set -euo pipefail
@@ -28,5 +31,6 @@ if [ "$cmd" = version ] && [[ " $* " != *" --dry-run "* ]]; then
 	bash bin/prep-release.sh "$version" >/dev/null
 	# Match the readme's changelog layout: no blank line after a version line.
 	perl -0pi -e 's/(== Changelog ==\n)\n+(= \Q'"$version"'\E =)\n\n/$1\n$2\n/' readme.txt
+	node bin/trim-readme-changelog.mjs
 	echo "Synced build stamps and package-lock.json to $version."
 fi
