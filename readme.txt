@@ -19,22 +19,24 @@ Every WordPress site collects menu clutter. Many commercial plugins compete to c
 
 Maestro has no settings page of its own — one of its unique features. You make the interface changes you want directly on the menu elements you select. Don't waste time picking hex codes and adjusting mock layouts on a separate screen with someone else's logo and design system. Maestro doesn't bring its brand or non-standard design elements into your admin interface. It fits in naturally and natively as an intuitive part of your dashboard.
 
-**Hiding by role is free, and so is everything else.** Hide items by user role, by person or with visibility groups, preview the menu as a role, and copy your menu to another site. Other menu editors restrict hiding by role to a paid version. Maestro has no Pro version and no upsell.
+**Hiding menu items by user role is a free feature, and so is everything else Maestro does.** Other menu editors restrict hiding by role to a paid version. Maestro has no Pro version and no upsells.
 
-**Try it before you install.** [Launch a live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-hosted.json) in WordPress Playground. It opens a throwaway site with Maestro already in edit mode and a test user for each role, so you can switch accounts and see per-role hiding in action.
+Use Maestro to hide items from all users in one or more roles, target specific individuals, or create visibility groups. Preview how the admin menu appears to any role, and when you have it to your liking, export the configuration. You can import your preferred menu visibility rules to other sites so you never have to repeat the manual steps again.
+
+**Try Maestro before you install it.** [Launch a live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/newlocalmedia/Maestro/main/playground/blueprint-hosted.json) in WordPress Playground. This link opens a throwaway site with Maestro already in edit mode and a test user for each role, so you can switch accounts and see per-role hiding in action.
 
 = Who it's for =
 
-Maestro is built first for agencies and freelancers who hand finished sites to clients.
+Maestro is built first for agencies and freelancers who want to hand off finished sites to clients with a clean, custom, intuitive admin interface that only shows users what they need for their role. Ease the cognitive burden of complex navigation structures with Maestro.
 
-* **Agencies and freelancers.** Give each client a dashboard that shows only their own tools. Hide menu items by user role for free, so a client's Editors see Posts, Pages and Media while your team keeps the full menu. Rename plugin labels in the client's own words, preview the menu as their role before they log in, and copy the same setup to your next site with export and import. It's the essential ingredient in a white label dashboard — a customized admin menu. Deliberately, there's no Maestro branding to diminish the client experience with noise and clutter.
-* **Multi-author sites and stores.** Authors, contributors and shop managers each get a menu that fits their job.
+* **Agencies and freelancers.** Maestro is the essential ingredient in a white label dashboard — a customized admin menu. Deliberately, there's no Maestro branding to diminish the client experience with noise and clutter. Give each client a dashboard that shows only their own tools, tailored to their user roles and workflows. Hide menu items by role for free, so a client's Editors see Posts, Pages and Media while your team and Admins keep the full menu. Rename plugin labels in words the end users will understand, preview and verify the custom menu experience before rolling it out, and copy the same setup to your next site with a simple export and import dialog.
+* **Multi-author sites and stores.** Authors, contributors and shop managers each get a menu that suits their role and workflow.
 * **Anyone with a plugin-heavy dashboard.** Put what you use every day at the top, and hide the rest.
 
 = Features =
 
 * **Hide items by role, for free.** Hide menu items from any user role, from one named person, or from a visibility group, like "Client staff." Custom roles from plugins such as [User Role Editor](https://wordpress.org/plugins/user-role-editor/) and [Members](https://wordpress.org/plugins/members/) show up automatically.
-* **Preview as a role** to see exactly what an Editor sees before they do.
+* **Preview as a role** to see exactly what an Editor will see (or not see) before they ever log in.
 * **Rename anything.** Click a label and type. "WPForms" can become "Contact forms."
 * **Reorder by dragging,** or with the keyboard.
 * **Group the menu with separators.** Add, move or remove them.
@@ -42,6 +44,7 @@ Maestro is built first for agencies and freelancers who hand finished sites to c
 * **Widen the menu** so long labels fit on one line.
 * **Copy your menu to another site** with export and import, and review the file before anything changes.
 * **Undo anything.** Reset one item, or the whole menu, at any time.
+* Maestro **works well even on small mobile devices.**
 
 Only administrators can edit the menu, and one configuration applies to the whole site. Hiding is the exception: it lets each role, person or group see a different menu.
 
@@ -63,11 +66,11 @@ Full method and numbers: [config size vs. page-load cost](https://github.com/new
 
 You can do everything with the keyboard: select with `Enter` or `Space`, reorder with `Alt`+`Arrow`, and hear every move and save announced by your screen reader. Changed items are marked with more than color alone.
 
-Maestro ships with Spanish, German, Japanese, French, Brazilian Portuguese and Italian translations. WordPress.org language packs override and extend them, and reviews from native speakers are welcome.
+Maestro ships with Spanish, German, Japanese, French, Brazilian Portuguese and Italian translations. WordPress.org language packs override and extend them, and reviews from native speakers are welcome. The Maestro interface has been tested and works with RTL languages.
 
 = For developers =
 
-Maestro stores only your changes, as a sparse delta in one option, and replays them over the menu WordPress builds on each admin load. The `maestro_capability` filter hands editing rights to a custom capability instead of `manage_options`. The architecture, REST endpoint and design notes are in the [spec on GitHub](https://github.com/newlocalmedia/Maestro/blob/main/SPEC.md#architecture).
+Maestro stores only your changes, as a sparse delta in one option, and it replays them over the menu WordPress builds on each admin load. The `maestro_capability` filter hands editing rights to a custom capability instead of `manage_options`. The architecture, REST endpoint and design notes are in the [spec on GitHub](https://github.com/newlocalmedia/Maestro/blob/main/SPEC.md#architecture).
 
 == Installation ==
 
