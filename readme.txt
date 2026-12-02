@@ -4,7 +4,7 @@ Donate link: https://github.com/sponsors/dknauss
 Tags: admin menu, menu editor, hide menu items, user roles, white label
 Requires at least: 6.4
 Tested up to: 7.2
-Stable tag: 1.11.2
+Stable tag: 1.11.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -182,6 +182,9 @@ If Maestro saves you time or brings you or your clients the joy of a tidy admin 
 
 == Changelog ==
 
+= 1.11.3 =
+* Listing: the plugin description now leads with hiding menu items by role for free, and adds a "Who it's for" section and a comparison with Admin Menu Editor. No change to the plugin itself.
+
 = 1.11.2 =
 * **Fixed: SVG icons match WordPress's own icons.** WordPress-tab icons now draw at the size WordPress 7.2 uses for its menu icons. Bootstrap icons are no longer a size too big beside them, and their outline icons use the same line weight. On WordPress 7.2, Reset and the Dashicons tab show the SVG that WordPress draws for a Dashicon.
 * Listing: a rewritten plugin description that leads with what Maestro does for you, and a "white label" tag in place of "dashboard".
@@ -336,6 +339,9 @@ If Maestro saves you time or brings you or your clients the joy of a tidy admin 
 * Editor: click-to-select with a shared panel, debounced single-flight autosave, and folded-mode neutralization.
 
 == Upgrade Notice ==
+
+= 1.11.3 =
+Ships the 1.11.2 icon fixes to WordPress.org along with a clearer plugin description. No other change to the plugin.
 
 = 1.11.2 =
 Draws SVG menu icons at the size and line weight of WordPress 7.2's own icons, and shows WordPress 7.2's SVG for Dashicons in the preview and picker.

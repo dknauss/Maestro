@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.11
 milestone_name: Acceptance & Polish
 status: release_prep
-stopped_at: "v1.11.2 release PR open 2026-11-30 (SVG icon sizing and stroke weight, #287 preview fixes, all #300; readme rewrite #298). Awaits merge and Dan's v1.11.2 tag."
-last_updated: "2026-11-30T05:00:00.000Z"
-last_activity: "2026-11-30 — v1.11.2 release prep."
+stopped_at: "v1.11.3 release PR open 2026-12-02 to ship 1.11.2 (never deployed) plus the #308 listing copy. Awaits merge, Dan's v1.11.3 tag and his deploy approval."
+last_updated: "2026-12-02T06:50:00.000Z"
+last_activity: "2026-12-02 — v1.11.3 release prep."
 progress:
   total_phases: 3
   completed_phases: 0
@@ -23,6 +23,14 @@ v1.10.0 shipped to WordPress.org on 2026-10-27 (tag on `46bce57`). Dan chose
 phases and prep for his iPad, touch and VoiceOver passes. Plan:
 [milestones/v1.11-ROADMAP.md](milestones/v1.11-ROADMAP.md). #261 stays a
 separate prototype; #167/#168 stay watch-only.
+
+**Release prep — 1.11.3 (2026-12-02).** 1.11.1 and 1.11.2 never reached
+WordPress.org. `v1.11.1` was never tagged. The `v1.11.2` tag built the zip and
+GitHub Release, but its deploy job waited on the `wordpress-org` environment and
+was cancelled unapproved on 2026-11-30, so SVN still holds 1.11.0. The workflows
+are fine. 1.11.3 is the first release cut with changesets (#306) and ships the
+1.11.2 code plus the #308 listing copy in one deploy. After tagging, approve the
+deploy under the Release run's "Review deployments".
 
 **Release prep — 1.11.2 (2026-11-30).** Patch release for SVG icon sizing
 by viewBox grid, a 0.5 stroke (heavier lines) on Bootstrap's 194 outline icons with
